@@ -11,3 +11,7 @@ a { color: #9A5200; }
 code { font-size: 14px; background: #ECE6DD; padding: 1px 5px; border-radius: 4px; }
 .app { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
 .app img { width: 64px; height: 64px; border-radius: 16px; }
+.download { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 18px 0 14px; }
+.button { display: inline-block; padding: 12px 22px; border-radius: 12px; background: #9A5200; color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: #7E4300; }
+.button:focus-visible { outline: 3px solid #1D1E21; outline-offset: 3px; }

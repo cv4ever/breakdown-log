@@ -7,7 +7,7 @@ under GPL-3.0-or-later since 2026-11-27. It ships through three channels.
 |---|---|---|
 | Google Play | Google (Play App Signing) | Closed test ([play-listing.md](play-listing.md)) |
 | GitHub Releases | Carlos's upload key | From 1.0.0 |
-| F-Droid | F-Droid's key (built from source) | [fdroiddata!59408](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59408), opened 2026-11-27 from `cv4ever/fdroiddata` (category Note, commit pinned, ivy repo removed in prebuild; the recipe below is the draft) |
+| F-Droid | F-Droid's key (built from source) | [fdroiddata!59408](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59408) from `cv4ever/fdroiddata`, CI green on 1.0.1, awaiting review |
 
 Play and the others use different signatures, so a phone cannot update a
 Play install with a GitHub or F-Droid APK, or the reverse.
@@ -70,61 +70,19 @@ F-Droid builds from source. Two native dependencies matter:
   scanner does not list it as non-free (2026-11-27), but a reviewer may
   still ask for a source build, which needs Bazel. That is the main risk.
 
-Steps: open a merge request on <https://gitlab.com/fdroid/fdroiddata>
-(a GitLab account is needed) adding `metadata/me.carlosoliveira.logbook.yml`,
-then fix what its CI pipeline reports. Draft:
+The recipe is `metadata/me.carlosoliveira.logbook.yml` in fdroiddata
+(branch `me.carlosoliveira.logbook` of `gitlab.com/cv4ever/fdroiddata`
+until merged). Lessons from its first CI runs (2026-11-27):
 
-```yaml
-Categories:
-  - Office
-License: GPL-3.0-or-later
-AuthorName: Carlos Oliveira
-WebSite: https://breakdown-log.pages.dev
-SourceCode: https://github.com/cv4ever/breakdown-log
-IssueTracker: https://github.com/cv4ever/breakdown-log/issues
-Changelog: https://github.com/cv4ever/breakdown-log/releases
-
-AutoName: Breakdown Log
-
-RepoType: git
-Repo: https://github.com/cv4ever/breakdown-log.git
-
-AntiFeatures:
-  NonFreeNet:
-    en-US: Optional voice models are downloaded from Hugging Face.
-
-Builds:
-  - versionName: 1.0.0
-    versionCode: 1
-    commit: v1.0.0
-    subdir: android/app
-    sudo:
-      - apt-get update
-      - apt-get install -y wget build-essential cmake g++ zip unzip
-    gradle:
-      - public
-    srclibs:
-      - sherpa_onnx@v2.0.2
-    prebuild:
-      - mkdir -p libs
-    build:
-      - pushd $$sherpa_onnx$$
-      - export SHERPA_ONNX_ENABLE_JNI=ON SHERPA_ONNX_ENABLE_C_API=OFF
-      - ./build-android-arm64-v8a.sh
-      - popd
-      - J=$$sherpa_onnx$$/android/SherpaOnnxAar/sherpa_onnx/src/main/jniLibs
-      - mkdir -p $J/arm64-v8a
-      - cp $$sherpa_onnx$$/build-android-arm64-v8a/install/lib/lib*.so $J/arm64-v8a/
-      - gradle -p $$sherpa_onnx$$/android/SherpaOnnxAar :sherpa_onnx:assembleRelease
-      - cp $$sherpa_onnx$$/android/SherpaOnnxAar/sherpa_onnx/build/outputs/aar/sherpa_onnx-release.aar
-        libs/sherpa-onnx.aar
-    ndk: r27c
-
-AutoUpdateMode: Version
-UpdateCheckMode: Tags
-CurrentVersion: 1.0.0
-CurrentVersionCode: 1
-```
+- F-Droid's buildserver (Debian trixie) has only JDK 21, so the app must
+  not pin a JDK toolchain; it sets Kotlin's `jvmTarget` to 17 instead (1.0.1).
+- The recipe's prebuild deletes the GitHub `ivy` repository from
+  `settings.gradle.kts`, since the AAR comes from the srclib build.
+- `fdroid rewritemeta` must leave the file unchanged: LF line endings, and
+  a long `cp` line split after `- cp ` (with the trailing space).
+- Builds pin a commit hash. With `AutoUpdateMode: Version` and
+  `UpdateCheckMode: Tags`, a new `v<versionName>` tag is picked up after
+  merge, so a release only needs the tag.
 
 `sherpa_onnx@v2.0.2` is commit `5d2bd37de78b223a2e8e00e25483d12c5b164299`,
 the version in `android/gradle/libs.versions.toml`; keep the two in step.

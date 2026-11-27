@@ -32,15 +32,19 @@ IzzyOnDroid and GitHub share the upload key and update each other.
    changelog files.
 2. Build: `./gradlew assemblePublicRelease bundlePublicRelease` (signing
    properties in docs/release.md, Public app).
-3. Tag and upload:
+3. Tag and upload. The asset's file name is what downloads see (a `#label`
+   suffix only changes the label), so copy the APK under its public name:
 
 ```sh
+cp android/app/build/outputs/apk/public/release/app-public-release.apk breakdown-log-<versionName>.apk
 gh release create v<versionName> --title "Breakdown Log <versionName>" \
   --notes-file fastlane/metadata/android/en-US/changelogs/<versionCode>.txt \
-  "android/app/build/outputs/apk/public/release/app-public-release.apk#breakdown-log-<versionName>.apk"
+  breakdown-log-<versionName>.apk
+rm breakdown-log-<versionName>.apk
 ```
 
-IzzyOnDroid picks the new APK up from the release by itself.
+IzzyOnDroid picks the new APK up from the release by itself. The 1.0.0
+arm64 APK is 59 MB.
 
 ## IzzyOnDroid
 

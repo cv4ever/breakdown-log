@@ -1,0 +1,1 @@
+Compila com qualquer JDK a partir do 17, para o F-Droid.

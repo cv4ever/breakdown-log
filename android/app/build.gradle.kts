@@ -51,8 +51,8 @@ android {
         create("public") {
             dimension = "edition"
             applicationId = "me.carlosoliveira.logbook"
-            versionCode = 1
-            versionName = "1.0.0"
+            versionCode = 2
+            versionName = "1.0.1"
             signingConfig = publicSigning
             // Follows the phone: Portuguese for pt-*, English for everything else.
             buildConfigField("String", "FORCED_LANGUAGE", "\"\"")
@@ -72,7 +72,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlin { jvmToolchain(17) }
+    // Bytecode for Java 17 from whatever JDK runs the build (F-Droid's buildserver has only JDK 21).
+    kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
     buildFeatures {
         compose = true

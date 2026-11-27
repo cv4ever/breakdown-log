@@ -1,0 +1,1 @@
+Builds with any JDK from 17 up, for F-Droid.

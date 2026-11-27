@@ -21,7 +21,7 @@ Speak, and the form fills itself, on the phone, without a network.
 ## Download
 
 - APK: [GitHub Releases](https://github.com/cv4ever/breakdown-log/releases)
-- IzzyOnDroid and F-Droid: requested, see
+- F-Droid: submission in progress, see
   [docs/distribution.md](docs/distribution.md).
 
 Android 8 or newer, 64-bit ARM phones.

@@ -18,9 +18,8 @@ on the phone, and the app talks to no server of Carlos's.
   Portuguese (`pt-*` phones). The family build is always Portuguese.
 - **Network use in `public`:** the one-time voice model download from its
   public sources (Hugging Face, GitHub). Nothing else. No Play library
-  either (2026-11-27): Play updates the app by itself, and F-Droid and
-  IzzyOnDroid need a build without proprietary code
-  ([distribution.md](distribution.md)).
+  either (2026-11-27): Play updates the app by itself, and F-Droid needs a
+  build without proprietary code ([distribution.md](distribution.md)).
 - **Open source:** GPL-3.0-or-later, public repository
   `cv4ever/breakdown-log` (Carlos, 2026-11-27).
 - **Who edits:** the public app asks the person's name once on first open.

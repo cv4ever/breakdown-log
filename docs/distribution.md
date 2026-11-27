@@ -1,18 +1,16 @@
 # Distribution of the public app
 
 Breakdown Log (`public` flavor, `me.carlosoliveira.logbook`) is open source
-under GPL-3.0-or-later since 2026-11-27. It ships through four channels.
+under GPL-3.0-or-later since 2026-11-27. It ships through three channels.
 
 | Channel | APK signed by | Status |
 |---|---|---|
 | Google Play | Google (Play App Signing) | Closed test ([play-listing.md](play-listing.md)) |
 | GitHub Releases | Carlos's upload key | From 1.0.0 |
-| IzzyOnDroid | Carlos's upload key (the GitHub APK) | Requested |
 | F-Droid | F-Droid's key (built from source) | Merge request drafted below |
 
 Play and the others use different signatures, so a phone cannot update a
-Play install with a GitHub, IzzyOnDroid or F-Droid APK, or the reverse.
-IzzyOnDroid and GitHub share the upload key and update each other.
+Play install with a GitHub or F-Droid APK, or the reverse.
 
 ## Rules that keep it eligible
 
@@ -43,33 +41,19 @@ gh release create v<versionName> --title "Breakdown Log <versionName>" \
 rm breakdown-log-<versionName>.apk
 ```
 
-IzzyOnDroid picks the new APK up from the release by itself. The 1.0.0
-arm64 APK is 59 MB.
+The 1.0.0 arm64 APK is 59 MB.
 
-## IzzyOnDroid
+## Not eligible: IzzyOnDroid and Codeberg
 
-Requests go to <https://codeberg.org/IzzyOnDroid/repodata/issues> (a
-Codeberg account is needed). Its rule of thumb is 30 MB per app; the
-arm64 APK is larger because of the speech and LLM runtimes, so the request
-asks for an exception. Request text:
+Checked 2026-11-27, no request sent:
 
-```
-Title: Breakdown Log (me.carlosoliveira.logbook)
-
-Source: https://github.com/cv4ever/breakdown-log
-License: GPL-3.0-or-later
-APK: GitHub Releases, signed with the developer's release key
-Metadata: fastlane/metadata/android (en-US, pt-PT)
-
-An offline logbook for breakdowns and fixes, by sector and machine. No
-account, no ads, no tracking. Optional on-device voice: after a one-time
-download the person starts (3.3 GB, Parakeet v3 + Gemma 4 E2B from
-Hugging Face), speech recognition and form filling run on the phone.
-
-The APK is arm64-v8a only and above your 30 MB guideline because it
-bundles sherpa-onnx/onnxruntime and LiteRT-LM native libraries; the models
-themselves are not in the APK. Could you make an exception?
-```
+- IzzyOnDroid's [AI policy](https://izzyondroid.org/docs/general/AppInclusionPolicy/)
+  rejects apps whose code was written by generative AI tools, and apps
+  that integrate LLMs. This app is both (Claude-written code, Gemma form
+  filling). Its request form asks for that disclosure.
+- Codeberg's Terms of Use § 2 (1) 7 forbid sharing projects that mostly
+  consist of AI-written code, so neither the repository nor a request
+  about it belongs on Codeberg.
 
 ## F-Droid
 

@@ -15,8 +15,9 @@ Open source under GPL-3.0-or-later since 2026-11-27, published as
 `cv4ever/ceramicapreferivel-logbook`. Never commit signing keys,
 passwords, email addresses, phone serials or anyone's recordings.
 The `public` flavor must stay free of proprietary libraries (no Play
-Services, Play Core, Firebase or Sentry): F-Droid and IzzyOnDroid build it
-(docs/distribution.md).
+Services, Play Core, Firebase or Sentry): F-Droid builds it
+(docs/distribution.md). IzzyOnDroid and Codeberg refuse AI-written code;
+don't submit there.
 
 ## Fixed constraints (Carlos, 2026-11-20)
 

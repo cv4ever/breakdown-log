@@ -1,0 +1,1 @@
+Primeira versão: livro de avarias sem rede, com sectores, máquinas, relatório do mês, exportação, cópia de segurança e voz opcional no telemóvel.

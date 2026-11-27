@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portuguese as spoken in Angola and Portugal. Keys and order match values/strings.xml. -->
+<resources>
+    <string name="language">pt</string>
+    <string name="app_name">Livro de Ocorrências</string>
+
+    <!-- Formats -->
+    <string name="no_machine">Sem máquina indicada</string>
+    <string name="no_sector">Sem sector</string>
+    <string name="downtime_none">Não parou</string>
+    <string name="date_long_pattern">EEEE, d \'de\' MMMM</string>
+    <string name="today">Hoje</string>
+    <string name="yesterday">Ontem</string>
+    <string name="month_with_year">%1$s de %2$d</string>
+    <string name="ago_now">agora mesmo</string>
+    <string name="ago_minutes">há %d min</string>
+    <string name="ago_hours">há %d h</string>
+    <string name="ago_hours_minutes">há %1$d h %2$d min</string>
+    <plurals name="ago_days">
+        <item quantity="one">há %d dia</item>
+        <item quantity="other">há %d dias</item>
+    </plurals>
+
+    <!-- Fields -->
+    <string name="field_sector">Sector</string>
+    <string name="field_machine">Máquina</string>
+    <string name="field_type">Tipo</string>
+    <string name="field_title">Evento</string>
+    <string name="field_fault">Avaria</string>
+    <string name="field_fix">Solução</string>
+    <string name="field_when">Quando</string>
+    <string name="field_downtime">Tempo parado</string>
+    <string name="field_status">Estado</string>
+    <string name="field_recording">Gravação</string>
+    <string name="field_fix_recording">Gravação da solução</string>
+    <string name="field_deleted">Apagada</string>
+    <string name="field_photos">Fotografias</string>
+    <string name="status_open">Em aberto</string>
+    <string name="status_solved">Resolvida</string>
+
+    <!-- Export -->
+    <string name="col_date">Data</string>
+    <string name="col_time">Hora</string>
+    <string name="col_downtime">Tempo parado (min)</string>
+    <string name="col_created_by">Registado por</string>
+    <string name="col_edited_by">Editado por</string>
+    <string name="export_photos_folder">fotografias</string>
+    <string name="export_table_file">ocorrencias.csv</string>
+
+    <!-- Recording checklist -->
+    <string name="say_sector">Sector</string>
+    <string name="say_machine">Máquina</string>
+    <string name="say_fault">O que avariou</string>
+
+    <!-- Common -->
+    <string name="back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Apagar</string>
+    <string name="restore">Recuperar</string>
+    <string name="update">Atualizar</string>
+    <string name="not_given">Não indicado</string>
+    <string name="status_open_since">Em aberto %s</string>
+    <string name="delete_title">Apagar esta ocorrência?</string>
+    <string name="delete_text">Deixa de aparecer na lista.</string>
+
+    <!-- Deleted entries -->
+    <string name="deleted_title">Ocorrências apagadas</string>
+    <string name="deleted_none">Nenhuma ocorrência apagada.</string>
+    <string name="deleted_line">%1$s · %2$s · apagada por %3$s %4$s</string>
+
+    <!-- Machine history -->
+    <string name="machine_history">Histórico da máquina</string>
+    <string name="machine_faults">Avarias</string>
+    <string name="machine_faults_open">, %d em aberto</string>
+    <string name="machine_first">Primeira</string>
+    <string name="machine_last">Última</string>
+
+    <!-- Updates -->
+    <string name="update_required_title">Esta versão já não sincroniza</string>
+    <string name="update_required_play">O que gravar fica no telemóvel. Atualize para enviar.</string>
+    <string name="update_required_ask">O que gravar fica no telemóvel. Peça a versão nova ao gestor.</string>
+    <string name="update_available_title">Há uma versão nova</string>
+    <string name="update_available_text">Demora um minuto; o que está no telemóvel fica.</string>
+    <string name="whats_new">Novidades</string>
+    <string name="say_fix">O que fez</string>
+    <string name="say_downtime">Tempo parado</string>
+
+    <!-- List -->
+    <string name="list_title">Ocorrências</string>
+    <string name="record_entry">Gravar ocorrência</string>
+    <string name="list_empty">Sem ocorrências aqui. Toque no botão laranja para registar a primeira.</string>
+    <string name="search">Procurar</string>
+    <string name="search_hint">Máquina, avaria, peça…</string>
+    <string name="search_close">Fechar pesquisa</string>
+    <string name="search_nothing">Nada encontrado para “%s”.</string>
+    <string name="more_options">Mais opções</string>
+    <string name="menu_people">Pessoas e convites</string>
+    <string name="menu_export">Exportar</string>
+    <string name="menu_sync">Sincronizar agora</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_open">Em aberto</string>
+    <string name="filter_solved">Resolvidas</string>
+    <string name="filter_only">Só %s</string>
+    <string name="filter_show_all">Mostrar todas</string>
+    <string name="undo">Desfazer</string>
+    <string name="entry_restored">Ocorrência recuperada.</string>
+    <string name="and_more">e mais %d</string>
+    <string name="open_count">%d em aberto</string>
+    <string name="not_solved">Por resolver</string>
+    <string name="downtime_stopped">parado %s</string>
+    <string name="month_open">Abrir o mês</string>
+    <string name="month_close">Fechar o mês</string>
+    <string name="report_downtime_by_sector">Tempo parado por sector</string>
+    <string name="report_repeat_machines">Máquinas que avariaram mais vezes</string>
+    <string name="see_history">Ver o histórico</string>
+    <plurals name="open_banner">
+        <item quantity="one">Avaria por resolver</item>
+        <item quantity="other">Avarias por resolver</item>
+    </plurals>
+    <plurals name="records_count">
+        <item quantity="one">%d registo</item>
+        <item quantity="other">%d registos</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">%d ocorrência</item>
+        <item quantity="other">%d ocorrências</item>
+    </plurals>
+    <plurals name="solved_count">
+        <item quantity="one">%d resolvida</item>
+        <item quantity="other">%d resolvidas</item>
+    </plurals>
+    <plurals name="faults_count">
+        <item quantity="one">%d avaria</item>
+        <item quantity="other">%d avarias</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+
+    <!-- Sync (family build) -->
+    <string name="sync_running">A sincronizar…</string>
+    <string name="sync_no_network">Sem rede</string>
+    <string name="sync_unsent">Por enviar · %d</string>
+    <string name="sync_ok">Sincronizado</string>
+    <string name="sync_offline">Sem rede. Tudo o que gravar fica no telemóvel.</string>
+    <string name="sync_done">Sincronizado %s.</string>
+    <plurals name="sync_offline_waiting">
+        <item quantity="one">Sem rede. %d alteração espera no telemóvel.</item>
+        <item quantity="other">Sem rede. %d alterações esperam no telemóvel.</item>
+    </plurals>
+
+    <!-- Export -->
+    <string name="export_file_prefix">ocorrencias</string>
+    <string name="export_all_title">Exportar o livro</string>
+    <string name="export_all_text">Todas as ocorrências numa tabela que abre no Excel.</string>
+    <string name="export_month">Exportar o mês</string>
+    <string name="export_month_title">Exportar %s</string>
+    <plurals name="export_month_text">
+        <item quantity="one">A ocorrência de %2$s numa tabela que abre no Excel.</item>
+        <item quantity="other">As %1$d ocorrências de %2$s numa tabela que abre no Excel.</item>
+    </plurals>
+    <string name="export_dialog_text">%s Com fotografias fica um ficheiro .zip maior.</string>
+    <string name="export_table_only">Só a tabela</string>
+    <string name="export_with_photos">Tabela e fotografias</string>
+    <string name="summary_counts">%1$s: %2$s, %3$s, %4$d em aberto.</string>
+    <string name="summary_downtime">Parado %s.</string>
+    <string name="summary_repeat">Mais avarias: %s.</string>
+
+    <!-- Form -->
+    <string name="form_new">Nova ocorrência</string>
+    <string name="form_edit">Editar ocorrência</string>
+    <string name="form_fix">Escrever a solução</string>
+    <string name="form_review">Rever e guardar</string>
+    <string name="form_review_fix">Rever a solução</string>
+    <string name="form_all_answered">Tudo respondido</string>
+    <string name="form_answered">%1$d de %2$d respondidos</string>
+    <string name="form_fill_failed">Não foi possível preencher a ficha; a gravação ficou na avaria. Corrija e complete.</string>
+    <string name="form_filled">A IA preencheu %1$d campos a partir da gravação de %2$s. Corrija o que estiver errado.</string>
+    <string name="form_other_machine">Outra…</string>
+    <string name="form_machine_hint">Nome da máquina</string>
+    <string name="form_type">Tipo de avaria</string>
+    <string name="form_title">Evento, em poucas palavras</string>
+    <string name="form_title_hint">Ex.: Correia rasgada</string>
+    <string name="form_fault_hint">O que avariou e como se notou</string>
+    <string name="form_fault_missing">Escreva ou diga a avaria antes de guardar.</string>
+    <string name="form_stays_open">Fica em aberto</string>
+    <string name="form_fix_hint">Vazio: fica em aberto até ter a solução</string>
+    <string name="form_photos">Imagens de suporte</string>
+    <string name="optional">Opcional</string>
+    <string name="photo">Fotografia</string>
+    <string name="photo_remove">Retirar fotografia</string>
+    <string name="photo_take">Tirar fotografia</string>
+    <string name="photo_gallery">Da galeria</string>
+    <string name="form_other_day">Outro dia</string>
+    <string name="form_at_time">às %s</string>
+    <string name="form_date_time">%1$s, às %2$s</string>
+    <string name="form_delete">Apagar ocorrência</string>
+    <string name="form_save_open">Guardar em aberto</string>
+    <string name="form_save_solved">Guardar resolvida</string>
+    <string name="from_recording">Da gravação</string>
+    <string name="missing">Falta</string>
+    <string name="choose">Escolher</string>
+    <string name="discard">Descartar</string>
+    <string name="discard_new_title">Descartar esta ocorrência?</string>
+    <string name="discard_changes_title">Descartar as alterações?</string>
+    <string name="discard_text">O que escreveu perde-se.</string>
+    <string name="discard_with_recording">O que escreveu e a gravação perdem-se.</string>
+    <string name="keep_editing">Continuar a editar</string>
+    <string name="saved_new_open">Guardada em %s. Fica em aberto.</string>
+    <string name="saved_new_solved">Guardada em %s. Resolvida.</string>
+    <string name="saved_fix">Solução registada. Ocorrência resolvida.</string>
+    <string name="saved_changes">Alterações guardadas.</string>
+    <string name="downtime_less">Menos tempo</string>
+    <string name="downtime_more">Mais tempo</string>
+    <string name="downtime_pick">Escolha quanto tempo a máquina esteve parada.</string>
+    <string name="downtime_zero">A produção não parou.</string>
+    <string name="downtime_span">Parada das %1$s às %2$s.</string>
+    <string name="downtime_span_next_day">Parada das %1$s às %2$s do dia seguinte.</string>
+
+    <!-- Detail -->
+    <string name="detail_title">Ocorrência</string>
+    <string name="edit">Editar</string>
+    <string name="now">Agora</string>
+    <string name="detail_machine_history">Todas as avarias de %s</string>
+    <string name="detail_no_fix">Ainda sem solução. Escreva-a quando resolver.</string>
+    <string name="detail_photo_pending">Chega com a rede</string>
+    <string name="detail_timeline">Cronologia</string>
+    <string name="detail_record_fix_hint">Diga o que era, o que fez e quanto tempo parou.</string>
+    <string name="detail_record_fix">Gravar a solução</string>
+    <string name="detail_downtime">%1$s, das %2$s às %3$s</string>
+    <string name="detail_edited_by">editado por %s</string>
+    <string name="detail_pending">Por enviar: chega aos outros quando houver rede.</string>
+    <string name="tl_fault">Avaria: %1$s (%2$s)</string>
+    <string name="tl_back">Máquina a trabalhar de novo, %s depois</string>
+    <string name="tl_solved">Solução registada</string>
+    <string name="tl_solved_by">Solução registada por %s</string>
+    <string name="tl_edited">%1$s editou: %2$s</string>
+    <string name="tl_deleted">Apagada por %s</string>
+    <string name="tl_restored">Recuperada por %s</string>
+
+    <!-- Recording -->
+    <string name="rec_recording">A gravar</string>
+    <string name="rec_recording_fix">A gravar a solução</string>
+    <string name="rec_cancel">Cancelar gravação</string>
+    <string name="rec_say">Diga</string>
+    <string name="rec_all_said">Tudo dito. Pode parar.</string>
+    <string name="rec_said_count">%1$d de %2$d</string>
+    <string name="rec_listening">A ouvir…</string>
+    <string name="rec_stop">Parar e resumir</string>
+    <string name="rec_type_instead">Escrever em vez de falar</string>
+    <string name="rec_silence">Não se ouviu nada.</string>
+    <string name="rec_silence_hint">Fale mais perto do telemóvel.</string>
+    <string name="rec_again">Gravar outra vez</string>
+    <string name="rec_preparing">A preparar a ficha</string>
+    <string name="rec_step_transcribe">Transcrever a gravação</string>
+    <string name="rec_step_summarise">Resumir avaria e solução</string>
+    <string name="rec_step_fill">Preencher os campos</string>
+    <string name="dictate">Ditar</string>
+    <string name="dictate_stop">Parar de ouvir</string>
+    <string name="listen">Ouvir</string>
+    <string name="pause">Pausa</string>
+    <string name="audio_pending">O áudio chega com a rede</string>
+    <plurals name="recordings_open">
+        <item quantity="one">Ouvir e ler a gravação original</item>
+        <item quantity="other">Ouvir e ler as %d gravações</item>
+    </plurals>
+
+    <!-- Voice models -->
+    <string name="voice_title">Voz no telemóvel</string>
+    <string name="voice_intro">Para gravar avarias, o telemóvel precisa dos modelos de voz: %s, uma só vez. Depois tudo funciona sem rede: a gravação passa a texto e a ficha preenche-se no próprio telemóvel.</string>
+    <string name="voice_ready">✓ A voz está pronta.</string>
+    <string name="voice_delete">Apagar a voz do telemóvel (liberta %s)</string>
+    <string name="voice_progress">%1$s de %2$s</string>
+    <string name="voice_waiting_wifi">à espera de Wi-Fi</string>
+    <string name="voice_stop">Parar a descarga</string>
+    <string name="voice_free_space">Espaço livre: %s</string>
+    <string name="voice_mobile_data">Usar também dados móveis (gasta %s do plano)</string>
+    <string name="voice_download">Descarregar</string>
+    <string name="voice_now">Descarrega já.</string>
+    <string name="voice_on_wifi">Descarrega quando houver Wi-Fi, mesmo com a app fechada.</string>
+    <string name="voice_failed">A descarga falhou.</string>
+    <string name="voice_failed_detail">A descarga falhou: %s</string>
+    <string name="voice_no_space">Falta espaço: liberte %s no telemóvel.</string>
+    <string name="voice_channel">Descarga da voz</string>
+    <string name="voice_downloading">A descarregar a voz</string>
+
+    <!-- Sectors and types -->
+    <string name="catalog_title">Sectores e tipos</string>
+    <string name="catalog_sectors">Sectores</string>
+    <string name="catalog_sectors_hint">Um separador por sector na lista. A voz também os reconhece.</string>
+    <string name="catalog_types_hint">Opcional. Sem tipos, a ficha não pergunta o tipo.</string>
+    <string name="catalog_add">Adicionar</string>
+    <string name="catalog_new_sector">Novo sector</string>
+    <string name="catalog_new_type">Novo tipo</string>
+    <string name="catalog_rename">Mudar o nome</string>
+    <string name="catalog_name">Nome</string>
+    <string name="catalog_taken">Já existe com este nome.</string>
+    <string name="catalog_rename_note">O novo nome aparece também nas ocorrências antigas.</string>
+    <string name="catalog_remove_title">Tirar “%s” da lista?</string>
+    <string name="catalog_remove">Tirar</string>
+    <string name="catalog_remove_sector_note">Deixa de ter separador. As ocorrências que já tem continuam com este sector.</string>
+    <string name="catalog_remove_type_note">Deixa de aparecer na ficha. As ocorrências que já tem continuam com este tipo.</string>
+    <string name="catalog_move_up">Subir %s</string>
+    <string name="catalog_rename_item">Mudar o nome de %s</string>
+    <string name="catalog_remove_item">Tirar %s</string>
+    <string name="save">Guardar</string>
+    <string name="entry_deleted">Ocorrência apagada.</string>
+
+    <!-- First open (public build) -->
+    <string name="start_name_text">Como se chama? O nome fica no histórico de cada ocorrência. Tudo o que registar fica só neste telemóvel.</string>
+    <string name="start_name">O seu nome</string>
+    <string name="start_continue">Continuar</string>
+    <string name="start_template_title">Para que é este livro?</string>
+    <string name="start_template_text">Escolha o mais parecido. Pode mudar os sectores e os tipos depois, no menu › Sectores e tipos.</string>
+    <string name="start_template_types">Tipos: %s</string>
+    <string name="start_restore_hint">Já usava a app noutro telemóvel? Restaure a cópia de segurança que guardou lá.</string>
+
+    <!-- Backup (public build) -->
+    <string name="backup_title">Cópia de segurança</string>
+    <string name="backup_intro">Tudo o que regista fica só neste telemóvel. Guarde uma cópia de vez em quando: no Google Drive, num email para si ou num computador. Num telemóvel novo, instale a app e toque em Restaurar uma cópia.</string>
+    <string name="backup_never">Ainda não guardou nenhuma cópia.</string>
+    <string name="backup_last">Última cópia: %s</string>
+    <string name="backup_save">Guardar uma cópia</string>
+    <string name="backup_restore">Restaurar uma cópia</string>
+    <plurals name="backup_saved">
+        <item quantity="one">Cópia guardada: %1$d ocorrência e %2$d fotografias.</item>
+        <item quantity="other">Cópia guardada: %1$d ocorrências e %2$d fotografias.</item>
+    </plurals>
+    <plurals name="backup_restored">
+        <item quantity="one">Cópia restaurada: %d ocorrência voltou.</item>
+        <item quantity="other">Cópia restaurada: %d ocorrências voltaram.</item>
+    </plurals>
+    <string name="backup_save_failed">Não foi possível guardar a cópia: %s</string>
+    <string name="backup_restore_failed">Não foi possível ler a cópia: %s</string>
+    <string name="backup_not_a_backup">Este ficheiro não é uma cópia de segurança desta app.</string>
+    <string name="backup_android_note">Se a cópia de segurança do Android estiver ligada, o telemóvel também guarda as ocorrências e as definições na sua conta Google, sem as fotografias. As fotografias e as gravações só vão na cópia que guardar aqui.</string>
+    <string name="backup_nothing_new">Nada de novo: tudo o que está nesta cópia já está no telemóvel.</string>
+
+    <!-- About -->
+    <string name="about_title">Sobre</string>
+    <string name="about_version">Versão %s</string>
+    <string name="about_offline">Sem conta, sem anúncios, sem rastreio. As ocorrências, fotografias e gravações ficam neste telemóvel; a voz também passa a texto no próprio telemóvel.</string>
+    <string name="about_privacy">Política de privacidade</string>
+    <string name="privacy_url">https://breakdown-log.pages.dev/pt/privacy</string>
+    <string name="about_credits">Créditos</string>
+    <string name="about_credits_text">A voz funciona com estes modelos e bibliotecas abertos, usados nos termos das suas licenças. Toque num para ver a origem.</string>
+</resources>

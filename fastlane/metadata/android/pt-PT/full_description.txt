@@ -1,0 +1,17 @@
+O Livro de Ocorrências regista cada avaria e cada solução, por sector e por máquina, no seu telemóvel.
+
+• Um separador por sector: produção, embalagem, armazém, ou os seus.
+• Cada ocorrência tem a máquina, o tipo de avaria, o que aconteceu, a solução, fotografias, quando foi e quanto tempo o trabalho parou.
+• As avarias em aberto ficam no topo até alguém escrever a solução.
+• Cada mês dobra-se numa linha com um relatório: tempo parado por sector e as máquinas que avariaram mais vezes.
+• Histórico da máquina: todas as avarias de uma máquina num toque.
+• Exporta para uma tabela que abre no Excel, com ou sem fotografias.
+• Comece por um modelo (fábrica, edifício, frota de veículos ou restaurante) e depois mude, acrescente ou tire sectores e tipos de avaria.
+
+Voz, no próprio telemóvel
+Em telemóveis com 6 GB de memória ou mais, descreva a avaria em voz alta. A fala passa a texto e a ficha preenche-se sozinha, tudo no telemóvel e sem rede. Confirma e corrige antes de guardar. A voz precisa de uma descarga única de 3,3 GB por Wi-Fi.
+
+Privado de raiz
+Sem conta, sem anúncios, sem rastreio. Tudo fica no seu telemóvel. Guarde uma cópia de segurança no Google Drive ou num computador quando quiser e restaure-a num telemóvel novo.
+
+Em português e inglês.

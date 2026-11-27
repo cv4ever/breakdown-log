@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Crash reports to Sentry (org forextradingtools, project ocorrencias-android). No personal data:
+             default PII off, no screenshots, no view hierarchy, no performance tracing. -->
+        <meta-data android:name="io.sentry.dsn" android:value="https://5b0b3503af7211b1aa25325721baf81f@o4511644499116032.ingest.de.sentry.io/4512465312743504" />
+        <meta-data android:name="io.sentry.send-default-pii" android:value="false" />
+        <meta-data android:name="io.sentry.attach-screenshot" android:value="false" />
+        <meta-data android:name="io.sentry.attach-view-hierarchy" android:value="false" />
+    </application>
+</manifest>

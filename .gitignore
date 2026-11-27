@@ -1,0 +1,15 @@
+.wrangler/
+spike/.gradle/
+spike/.kotlin/
+spike/build/
+spike/app/build/
+spike/local.properties
+spike/app/libs/*.aar
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/app/libs/
+*.jks
+*.keystore

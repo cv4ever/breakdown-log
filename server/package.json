@@ -1,0 +1,14 @@
+{
+  "name": "ceramica-logbook-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/server.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@electric-sql/pglite-socket": "^0.2.20",
+    "@types/bun": "1.4.5"
+  }
+}

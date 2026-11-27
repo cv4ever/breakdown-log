@@ -1,0 +1,1 @@
+First release: offline breakdown log with sectors, machines, month reports, export, backup and optional on-device voice.

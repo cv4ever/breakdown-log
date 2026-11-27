@@ -1,0 +1,137 @@
+[
+  {
+    "id": "t01",
+    "voice": "pt-PT-DuarteNeural",
+    "noise": 0,
+    "text": "Bom dia. Hoje às oito e meia, na fabricação, a extrusora parou. Partiu a correia do motor principal. É uma avaria mecânica. O Mário trocou a correia por uma nova e afinou a tensão. A máquina ficou parada mais ou menos quarenta minutos.",
+    "truth": {
+      "sector": "Fabricação",
+      "machine": "extrusora",
+      "type": "Mecânica",
+      "event": "extrusora parou",
+      "fault": "correia do motor principal partida",
+      "fix": "correia trocada por uma nova e tensão afinada",
+      "downtime_min": 40
+    }
+  },
+  {
+    "id": "t02",
+    "voice": "pt-PT-RaquelNeural",
+    "noise": 0,
+    "text": "No forno, o queimador número três apagou-se duas vezes durante a noite. Era o sensor de chama que estava sujo, é eléctrico. Limpámos o sensor e voltou a funcionar. Esteve parado uma hora e meia.",
+    "truth": {
+      "sector": "Forno",
+      "machine": "queimador 3",
+      "type": "Eléctrica",
+      "event": "queimador 3 apagou-se duas vezes",
+      "fault": "sensor de chama sujo",
+      "fix": "sensor limpo",
+      "downtime_min": 90
+    }
+  },
+  {
+    "id": "t03",
+    "voice": "pt-PT-DuarteNeural",
+    "noise": 0.05,
+    "text": "Estufa. O ventilador grande da estufa dois começou a fazer muito barulho e depois parou. O rolamento está gripado. Ainda não temos a peça, fica pendente. Está parado desde as dez.",
+    "truth": {
+      "sector": "Estufa",
+      "machine": "ventilador da estufa 2",
+      "type": "Mecânica",
+      "event": "ventilador fez barulho e parou",
+      "fault": "rolamento gripado",
+      "fix": null,
+      "downtime_min": null
+    }
+  },
+  {
+    "id": "t04",
+    "voice": "pt-PT-DuarteNeural",
+    "noise": 0,
+    "text": "Na carga de vagonas, o robô de carga deixou de responder. Disparou o disjuntor do quadro eléctrico. O electricista rearmou o disjuntor e apertou um terminal que estava solto. Vinte minutos parado.",
+    "truth": {
+      "sector": "Carga de vagonas",
+      "machine": "robô de carga",
+      "type": "Eléctrica",
+      "event": "robô de carga deixou de responder",
+      "fault": "disjuntor do quadro disparou, terminal solto",
+      "fix": "disjuntor rearmado e terminal apertado",
+      "downtime_min": 20
+    }
+  },
+  {
+    "id": "t05",
+    "voice": "pt-BR-FranciscaNeural",
+    "noise": 0,
+    "text": "Entrada do forno. Uma vagona descarrilou na entrada porque o carril estava empenado. Avaria mecânica. Endireitámos o carril e voltámos a pôr a vagona na linha. Foram duas horas parados.",
+    "truth": {
+      "sector": "Entrada forno",
+      "machine": "carril de entrada",
+      "type": "Mecânica",
+      "event": "vagona descarrilou",
+      "fault": "carril empenado",
+      "fix": "carril endireitado e vagona reposta na linha",
+      "downtime_min": 120
+    }
+  },
+  {
+    "id": "t06",
+    "voice": "pt-PT-DuarteNeural",
+    "noise": 0.08,
+    "text": "Saída do forno. O empurrador hidráulico perdeu pressão, havia uma fuga de óleo numa mangueira. Trocámos a mangueira e atestámos o óleo. Cerca de quarenta e cinco minutos parado.",
+    "truth": {
+      "sector": "Saída forno",
+      "machine": "empurrador hidráulico",
+      "type": "Mecânica",
+      "event": "empurrador hidráulico perdeu pressão",
+      "fault": "fuga de óleo numa mangueira",
+      "fix": "mangueira trocada e óleo atestado",
+      "downtime_min": 45
+    }
+  },
+  {
+    "id": "t07",
+    "voice": "pt-BR-AntonioNeural",
+    "noise": 0,
+    "text": "Descarga. A paletizadora parou com erro no variador de frequência. É eléctrico. Desligámos e voltámos a ligar o variador e ela reiniciou. Dez minutos.",
+    "truth": {
+      "sector": "Descarga",
+      "machine": "paletizadora",
+      "type": "Eléctrica",
+      "event": "paletizadora parou com erro",
+      "fault": "erro no variador de frequência",
+      "fix": "variador desligado e religado",
+      "downtime_min": 10
+    }
+  },
+  {
+    "id": "t08",
+    "voice": "pt-PT-DuarteNeural",
+    "noise": 0.1,
+    "text": "Pronto, então, ah, isto foi ontem à tarde, na fabricação outra vez, na prensa. O motor estava a aquecer muito, cheirava a queimado, eh, era a ventoinha do motor que estava partida, portanto mecânico. Trocámos a ventoinha. A prensa ficou parada, sei lá, umas três horas.",
+    "truth": {
+      "sector": "Fabricação",
+      "machine": "prensa",
+      "type": "Mecânica",
+      "event": "motor da prensa a aquecer, cheiro a queimado",
+      "fault": "ventoinha do motor partida",
+      "fix": "ventoinha trocada",
+      "downtime_min": 180
+    }
+  },
+  {
+    "id": "p02",
+    "voice": "Paulo (WhatsApp, real)",
+    "noise": 0,
+    "text": null,
+    "truth": {
+      "sector": "Fabricação",
+      "machine": "fieira",
+      "type": "Mecânica",
+      "event": "fuga de ar na válvula da embraiagem da fieira",
+      "fault": "fuga de ar na válvula de accionamento da embraiagem",
+      "fix": "válvula desmontada, 2 mm de teflon nos retentores da frente e de trás; solução temporária",
+      "downtime_min": null
+    }
+  }
+]

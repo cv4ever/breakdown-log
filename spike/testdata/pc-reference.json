@@ -1,0 +1,42 @@
+{
+  "p01.wav": {
+    "text": "Há outros tipos de avaria, mas não vale a pena estar a separar mais, vamos manter simples. Cada setor tem as suas máquinas, mas também vamos manter simples. Quem vai registrar em princípio só sou eu. Wi-Fi não tem, portanto grava-se o local do telefone e depois quando tiver registro ou internet faz um log e sincroniza-se com uma cloud. Quem precisa de ver os registros. Uma app onde quem tiver a app aquilo atualize na app de toda a gente. O telemóvel que usar. Android.",
+    "ms": 14202
+  },
+  "t01.wav": {
+    "text": "Bom dia. Hoje, às 8h30, na fabricação, a extrusora parou. Partiu a correia do motor principal. É uma avaria mecânica. O Mário trocou a correia por uma nova e afinou a tens. A máquina ficou parada mais ou menos 40 minutos.",
+    "ms": 7154
+  },
+  "t02.wav": {
+    "text": "No forno, o queimador número 3 apagou-se duas vezes durante a noite. Era o sensor de chama que estava sujo e elétrico. Limpámos o sensor e voltou a funcionar. Esteve parado uma hora e meia.",
+    "ms": 6906
+  },
+  "t03.wav": {
+    "text": "Estufa. O ventilador grande da estufa 2 começou a fazer muito barulho e depois parou. O rolamento está gripado. Ainda não temos a peça, fica pendente. Está parado desde as 10.",
+    "ms": 4992
+  },
+  "t04.wav": {
+    "text": "Na carga de vagonas, o robô de carga deixou de responder. Disparou o disjuntor do quadro elétrico. O eletricista rearmou o disjuntor e apertou um terminal que estava solto. 20 minutos parado.",
+    "ms": 6178
+  },
+  "t05.wav": {
+    "text": "Entrada do forno: uma vagona descarrilou na entrada porque o carril estava empenado. Avaria a mecânica. Endireitamos o carril e voltamos a pôr a vagona na linha. Foram duas horas parados.",
+    "ms": 7061
+  },
+  "t06.wav": {
+    "text": "Saída do forno. O empurrador hidráulico perdeu pressão. Havia uma fuga de óleo numa mangueira. Trocámos a mangueira e atestámos o óleo. Cerca de 45 minutos parado.",
+    "ms": 5499
+  },
+  "t07.wav": {
+    "text": "Descarga. A paletizadora parou com erro no variador de frequência. É elétrico. Desligamos e voltamos a ligar o variador e ela reiniciou 10 minutos.",
+    "ms": 4874
+  },
+  "t08.wav": {
+    "text": "Pronto, então, isto foi ontem à tarde, na fabricação outra vez, na prensa. O motor estava a aquecer muito, cheirava queimado, e era a ventoinha do motor que estava partida, portanto mecânico. Trocámos a ventoinha. A prensa ficou parada, sei lá, umas três horas.",
+    "ms": 7636
+  },
+  "p02.wav": {
+    "text": "Setor Fabricação, máquina fiera. Fuga de ar na válvula de acionamento da embreagem da fieira. Foi desmontada a válvula, foi aplicado 2 mm de teflon no retentor da frente e 2 mm de teflon no retentor de trás. Solução temporária por tempo indeterminado. Problema resolvido.",
+    "ms": 0
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paulo's app keeps its name on every phone language (the launcher reads it in the phone's language). -->
+<resources>
+    <string name="app_name">Ocorrências</string>
+</resources>

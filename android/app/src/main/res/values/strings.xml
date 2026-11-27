@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English, the default for every phone language without its own folder. Portuguese: values-pt/strings.xml. -->
+<resources>
+    <string name="language">en</string>
+    <string name="app_name">Breakdown Log</string>
+
+    <!-- Formats -->
+    <string name="no_machine">No machine given</string>
+    <string name="no_sector">No sector</string>
+    <string name="downtime_none">Did not stop</string>
+    <string name="date_long_pattern">EEEE d MMMM</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="month_with_year">%1$s %2$d</string>
+    <string name="ago_now">just now</string>
+    <string name="ago_minutes">%d min ago</string>
+    <string name="ago_hours">%d h ago</string>
+    <string name="ago_hours_minutes">%1$d h %2$d min ago</string>
+    <plurals name="ago_days">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+
+    <!-- Fields -->
+    <string name="field_sector">Sector</string>
+    <string name="field_machine">Machine</string>
+    <string name="field_type">Type</string>
+    <string name="field_title">Event</string>
+    <string name="field_fault">Fault</string>
+    <string name="field_fix">Fix</string>
+    <string name="field_when">When</string>
+    <string name="field_downtime">Downtime</string>
+    <string name="field_status">Status</string>
+    <string name="field_recording">Recording</string>
+    <string name="field_fix_recording">Fix recording</string>
+    <string name="field_deleted">Deleted</string>
+    <string name="field_photos">Photos</string>
+    <string name="status_open">Open</string>
+    <string name="status_solved">Fixed</string>
+
+    <!-- Export -->
+    <string name="col_date">Date</string>
+    <string name="col_time">Time</string>
+    <string name="col_downtime">Downtime (min)</string>
+    <string name="col_created_by">Recorded by</string>
+    <string name="col_edited_by">Edited by</string>
+    <string name="export_photos_folder">photos</string>
+    <string name="export_table_file">breakdowns.csv</string>
+
+    <!-- Recording checklist -->
+    <string name="say_sector">Sector</string>
+    <string name="say_machine">Machine</string>
+    <string name="say_fault">What broke</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="restore">Restore</string>
+    <string name="update">Update</string>
+    <string name="not_given">Not given</string>
+    <string name="status_open_since">Open, %s</string>
+    <string name="delete_title">Delete this entry?</string>
+    <string name="delete_text">It leaves the list.</string>
+
+    <!-- Deleted entries -->
+    <string name="deleted_title">Deleted entries</string>
+    <string name="deleted_none">No deleted entries.</string>
+    <string name="deleted_line">%1$s · %2$s · deleted by %3$s %4$s</string>
+
+    <!-- Machine history -->
+    <string name="machine_history">Machine history</string>
+    <string name="machine_faults">Breakdowns</string>
+    <string name="machine_faults_open">, %d open</string>
+    <string name="machine_first">First</string>
+    <string name="machine_last">Latest</string>
+
+    <!-- Updates -->
+    <string name="update_required_title">This version no longer syncs</string>
+    <string name="update_required_play">What you record stays on the phone. Update to send it.</string>
+    <string name="update_required_ask">What you record stays on the phone. Ask the manager for the new version.</string>
+    <string name="update_available_title">A new version is available</string>
+    <string name="update_available_text">It takes a minute; what is on the phone stays.</string>
+    <string name="whats_new">What\'s new</string>
+    <string name="say_fix">What you did</string>
+    <string name="say_downtime">Downtime</string>
+
+    <!-- List -->
+    <string name="list_title">Breakdowns</string>
+    <string name="record_entry">Record a breakdown</string>
+    <string name="list_empty">Nothing here yet. Tap the orange button to add the first one.</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Machine, fault, part…</string>
+    <string name="search_close">Close search</string>
+    <string name="search_nothing">Nothing found for “%s”.</string>
+    <string name="more_options">More options</string>
+    <string name="menu_people">People and invites</string>
+    <string name="menu_export">Export</string>
+    <string name="menu_sync">Sync now</string>
+    <string name="filter_all">All</string>
+    <string name="filter_open">Open</string>
+    <string name="filter_solved">Fixed</string>
+    <string name="filter_only">Only %s</string>
+    <string name="filter_show_all">Show all</string>
+    <string name="undo">Undo</string>
+    <string name="entry_restored">Entry restored.</string>
+    <string name="and_more">and %d more</string>
+    <string name="open_count">%d open</string>
+    <string name="not_solved">Not fixed yet</string>
+    <string name="downtime_stopped">down %s</string>
+    <string name="month_open">Open the month</string>
+    <string name="month_close">Close the month</string>
+    <string name="report_downtime_by_sector">Downtime by sector</string>
+    <string name="report_repeat_machines">Machines that broke more than once</string>
+    <string name="see_history">See the history</string>
+    <plurals name="open_banner">
+        <item quantity="one">Breakdown still open</item>
+        <item quantity="other">Breakdowns still open</item>
+    </plurals>
+    <plurals name="records_count">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <plurals name="entries_count">
+        <item quantity="one">%d breakdown</item>
+        <item quantity="other">%d breakdowns</item>
+    </plurals>
+    <plurals name="solved_count">
+        <item quantity="one">%d fixed</item>
+        <item quantity="other">%d fixed</item>
+    </plurals>
+    <plurals name="faults_count">
+        <item quantity="one">%d breakdown</item>
+        <item quantity="other">%d breakdowns</item>
+    </plurals>
+    <plurals name="photos_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+
+    <!-- Sync (family build) -->
+    <string name="sync_running">Syncing…</string>
+    <string name="sync_no_network">No network</string>
+    <string name="sync_unsent">To send · %d</string>
+    <string name="sync_ok">Synced</string>
+    <string name="sync_offline">No network. Everything you record stays on the phone.</string>
+    <string name="sync_done">Synced %s.</string>
+    <plurals name="sync_offline_waiting">
+        <item quantity="one">No network. %d change waits on the phone.</item>
+        <item quantity="other">No network. %d changes wait on the phone.</item>
+    </plurals>
+
+    <!-- Export -->
+    <string name="export_file_prefix">breakdowns</string>
+    <string name="export_all_title">Export the log</string>
+    <string name="export_all_text">Every entry in a table that opens in Excel.</string>
+    <string name="export_month">Export the month</string>
+    <string name="export_month_title">Export %s</string>
+    <plurals name="export_month_text">
+        <item quantity="one">The entry of %2$s in a table that opens in Excel.</item>
+        <item quantity="other">The %1$d entries of %2$s in a table that opens in Excel.</item>
+    </plurals>
+    <string name="export_dialog_text">%s With photos it is a larger .zip file.</string>
+    <string name="export_table_only">Table only</string>
+    <string name="export_with_photos">Table and photos</string>
+    <string name="summary_counts">%1$s: %2$s, %3$s, %4$d open.</string>
+    <string name="summary_downtime">Down %s.</string>
+    <string name="summary_repeat">Most breakdowns: %s.</string>
+
+    <!-- Form -->
+    <string name="form_new">New breakdown</string>
+    <string name="form_edit">Edit breakdown</string>
+    <string name="form_fix">Write the fix</string>
+    <string name="form_review">Review and save</string>
+    <string name="form_review_fix">Review the fix</string>
+    <string name="form_all_answered">All answered</string>
+    <string name="form_answered">%1$d of %2$d answered</string>
+    <string name="form_fill_failed">The form could not be filled; the recording stays with the breakdown. Correct and complete it.</string>
+    <string name="form_filled">The AI filled %1$d fields from the %2$s recording. Correct anything that is wrong.</string>
+    <string name="form_other_machine">Other…</string>
+    <string name="form_machine_hint">Machine name</string>
+    <string name="form_type">Type of fault</string>
+    <string name="form_title">Event, in a few words</string>
+    <string name="form_title_hint">E.g. Torn belt</string>
+    <string name="form_fault_hint">What broke and how it showed</string>
+    <string name="form_fault_missing">Write or say the fault before saving.</string>
+    <string name="form_stays_open">Stays open</string>
+    <string name="form_fix_hint">Empty: stays open until there is a fix</string>
+    <string name="form_photos">Photos</string>
+    <string name="optional">Optional</string>
+    <string name="photo">Photo</string>
+    <string name="photo_remove">Remove photo</string>
+    <string name="photo_take">Take a photo</string>
+    <string name="photo_gallery">From the gallery</string>
+    <string name="form_other_day">Other day</string>
+    <string name="form_at_time">at %s</string>
+    <string name="form_date_time">%1$s, at %2$s</string>
+    <string name="form_delete">Delete breakdown</string>
+    <string name="form_save_open">Save as open</string>
+    <string name="form_save_solved">Save as fixed</string>
+    <string name="from_recording">From the recording</string>
+    <string name="missing">Missing</string>
+    <string name="choose">Choose</string>
+    <string name="discard">Discard</string>
+    <string name="discard_new_title">Discard this breakdown?</string>
+    <string name="discard_changes_title">Discard the changes?</string>
+    <string name="discard_text">What you wrote is lost.</string>
+    <string name="discard_with_recording">What you wrote and the recording are lost.</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="saved_new_open">Saved in %s. Stays open.</string>
+    <string name="saved_new_solved">Saved in %s. Fixed.</string>
+    <string name="saved_fix">Fix recorded. Breakdown fixed.</string>
+    <string name="saved_changes">Changes saved.</string>
+    <string name="downtime_less">Less time</string>
+    <string name="downtime_more">More time</string>
+    <string name="downtime_pick">Choose how long the machine was stopped.</string>
+    <string name="downtime_zero">Work did not stop.</string>
+    <string name="downtime_span">Stopped from %1$s to %2$s.</string>
+    <string name="downtime_span_next_day">Stopped from %1$s to %2$s the next day.</string>
+
+    <!-- Detail -->
+    <string name="detail_title">Breakdown</string>
+    <string name="edit">Edit</string>
+    <string name="now">Now</string>
+    <string name="detail_machine_history">All breakdowns of %s</string>
+    <string name="detail_no_fix">No fix yet. Write it when it is fixed.</string>
+    <string name="detail_photo_pending">Arrives with the network</string>
+    <string name="detail_timeline">Timeline</string>
+    <string name="detail_record_fix_hint">Say what it was, what you did and how long it was down.</string>
+    <string name="detail_record_fix">Record the fix</string>
+    <string name="detail_downtime">%1$s, from %2$s to %3$s</string>
+    <string name="detail_edited_by">edited by %s</string>
+    <string name="detail_pending">To send: the others get it when there is a network.</string>
+    <string name="tl_fault">Breakdown: %1$s (%2$s)</string>
+    <string name="tl_back">Machine working again, %s later</string>
+    <string name="tl_solved">Fix recorded</string>
+    <string name="tl_solved_by">Fix recorded by %s</string>
+    <string name="tl_edited">%1$s edited: %2$s</string>
+    <string name="tl_deleted">Deleted by %s</string>
+    <string name="tl_restored">Restored by %s</string>
+
+    <!-- Recording -->
+    <string name="rec_recording">Recording</string>
+    <string name="rec_recording_fix">Recording the fix</string>
+    <string name="rec_cancel">Cancel recording</string>
+    <string name="rec_say">Say</string>
+    <string name="rec_all_said">All said. You can stop.</string>
+    <string name="rec_said_count">%1$d of %2$d</string>
+    <string name="rec_listening">Listening…</string>
+    <string name="rec_stop">Stop and summarise</string>
+    <string name="rec_type_instead">Type instead of speaking</string>
+    <string name="rec_silence">Nothing was heard.</string>
+    <string name="rec_silence_hint">Speak closer to the phone.</string>
+    <string name="rec_again">Record again</string>
+    <string name="rec_preparing">Preparing the form</string>
+    <string name="rec_step_transcribe">Transcribing the recording</string>
+    <string name="rec_step_summarise">Summarising fault and fix</string>
+    <string name="rec_step_fill">Filling in the fields</string>
+    <string name="dictate">Dictate</string>
+    <string name="dictate_stop">Stop listening</string>
+    <string name="listen">Listen</string>
+    <string name="pause">Pause</string>
+    <string name="audio_pending">The audio arrives with the network</string>
+    <plurals name="recordings_open">
+        <item quantity="one">Listen to and read the original recording</item>
+        <item quantity="other">Listen to and read the %d recordings</item>
+    </plurals>
+
+    <!-- Voice models -->
+    <string name="voice_title">Voice on the phone</string>
+    <string name="voice_intro">To record breakdowns, the phone needs the voice models: %s, once. After that everything works without a network: the recording becomes text and the form fills itself on the phone.</string>
+    <string name="voice_ready">✓ Voice is ready.</string>
+    <string name="voice_delete">Remove voice from the phone (frees %s)</string>
+    <string name="voice_progress">%1$s of %2$s</string>
+    <string name="voice_waiting_wifi">waiting for Wi-Fi</string>
+    <string name="voice_stop">Stop the download</string>
+    <string name="voice_free_space">Free space: %s</string>
+    <string name="voice_mobile_data">Also use mobile data (uses %s of the plan)</string>
+    <string name="voice_download">Download</string>
+    <string name="voice_now">Downloads now.</string>
+    <string name="voice_on_wifi">Downloads when there is Wi-Fi, even with the app closed.</string>
+    <string name="voice_failed">The download failed.</string>
+    <string name="voice_failed_detail">The download failed: %s</string>
+    <string name="voice_no_space">Not enough space: free %s on the phone.</string>
+    <string name="voice_channel">Voice download</string>
+    <string name="voice_downloading">Downloading voice</string>
+
+    <!-- Sectors and types -->
+    <string name="catalog_title">Sectors and types</string>
+    <string name="catalog_sectors">Sectors</string>
+    <string name="catalog_sectors_hint">One tab per sector on the list. Voice recognises them too.</string>
+    <string name="catalog_types_hint">Optional. Without types, the form does not ask for one.</string>
+    <string name="catalog_add">Add</string>
+    <string name="catalog_new_sector">New sector</string>
+    <string name="catalog_new_type">New type</string>
+    <string name="catalog_rename">Rename</string>
+    <string name="catalog_name">Name</string>
+    <string name="catalog_taken">That name already exists.</string>
+    <string name="catalog_rename_note">The new name shows on older entries too.</string>
+    <string name="catalog_remove_title">Remove “%s” from the list?</string>
+    <string name="catalog_remove">Remove</string>
+    <string name="catalog_remove_sector_note">It loses its tab. Entries that already have it keep this sector.</string>
+    <string name="catalog_remove_type_note">It leaves the form. Entries that already have it keep this type.</string>
+    <string name="catalog_move_up">Move %s up</string>
+    <string name="catalog_rename_item">Rename %s</string>
+    <string name="catalog_remove_item">Remove %s</string>
+    <string name="save">Save</string>
+    <string name="entry_deleted">Entry deleted.</string>
+
+    <!-- First open (public build) -->
+    <string name="start_name_text">What is your name? It goes into the history of each entry. Everything you record stays on this phone only.</string>
+    <string name="start_name">Your name</string>
+    <string name="start_continue">Continue</string>
+    <string name="start_template_title">What is this log for?</string>
+    <string name="start_template_text">Pick the closest one. You can change the sectors and types later in the menu › Sectors and types.</string>
+    <string name="start_template_types">Types: %s</string>
+    <string name="start_restore_hint">Used the app on another phone? Restore the backup you saved there.</string>
+
+    <!-- Backup (public build) -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_intro">Everything you record stays on this phone only. Save a backup now and then: to Google Drive, an email to yourself or a computer. On a new phone, install the app and tap Restore a backup.</string>
+    <string name="backup_never">No backup saved yet.</string>
+    <string name="backup_last">Last backup: %s</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_restore">Restore a backup</string>
+    <plurals name="backup_saved">
+        <item quantity="one">Backup saved: %1$d entry and %2$d photos.</item>
+        <item quantity="other">Backup saved: %1$d entries and %2$d photos.</item>
+    </plurals>
+    <plurals name="backup_restored">
+        <item quantity="one">Backup restored: %d entry came back.</item>
+        <item quantity="other">Backup restored: %d entries came back.</item>
+    </plurals>
+    <string name="backup_save_failed">The backup could not be saved: %s</string>
+    <string name="backup_restore_failed">The backup could not be read: %s</string>
+    <string name="backup_not_a_backup">This file is not a backup from this app.</string>
+    <string name="backup_android_note">If Android backup is on, the phone also keeps the entries and settings in your Google account, without the photos. Photos and recordings only go in the backup you save here.</string>
+    <string name="backup_nothing_new">Nothing new: everything in this backup is already on the phone.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %s</string>
+    <string name="about_offline">No account, no ads, no tracking. Your entries, photos and recordings stay on this phone; voice is turned into text on the phone too.</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="privacy_url">https://breakdown-log.pages.dev/privacy</string>
+    <string name="about_credits">Credits</string>
+    <string name="about_credits_text">Voice works with these open models and libraries, used under their licences. Tap one for its source.</string>
+</resources>

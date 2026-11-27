@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf9f6">
+<title>Livro de Ocorrências · protótipo</title>
+<link rel="icon" href="icon.png">
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url(archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  /* Brand from ceramicapreferivel.com, mapped to Material colour roles */
+  --primary: #9a5200;
+  --primary-container: #f7941e;
+  --on-primary-container: #1d1e21;
+  --surface: #fbf9f6;
+  --surface-1: #f4f0ea;
+  --surface-2: #ece6dd;
+  --on-surface: #1d1e21;
+  --on-surface-variant: #57554f;
+  --outline: #d6cec2;
+  --open: #a8231b;
+  --open-container: #fbe3df;
+  --done: #1d6a39;
+  --done-container: #dcefe2;
+  --ink: #1d1e21;
+  --charcoal: #35363a;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #e9e4dc;
+  color: var(--on-surface);
+  font: 400 1rem/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: #fcd9ad; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg.i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Page around the phone ---------- */
+.proto-bar {
+  display: flex; align-items: center; gap: .75rem; height: 40px;
+  padding: 0 1rem; background: var(--ink); color: #f5f2ed;
+  font-size: .875rem; white-space: nowrap;
+}
+.proto-bar strong { font-family: var(--display); font-stretch: 85%; letter-spacing: .02em; text-transform: uppercase; font-size: .8rem; }
+.proto-bar span { color: #c9c4bb; }
+.proto-bar a { margin-left: auto; color: var(--primary-container); font-weight: 500; text-underline-offset: 3px; }
+.stage {
+  display: grid; grid-template-columns: auto minmax(0, 30rem);
+  justify-content: center; align-items: start; gap: 4rem;
+  padding: 2rem 1.5rem 3rem;
+}
+.device {
+  position: sticky; top: 1.5rem;
+  width: 392px; height: min(840px, calc(100dvh - 5.5rem));
+  border: 10px solid var(--ink); border-radius: 44px;
+  background: var(--ink);
+  box-shadow: 0 30px 60px -20px rgb(29 30 33 / .45), 0 8px 16px -8px rgb(29 30 33 / .3);
+}
+.notes { padding-top: 1rem; max-width: 30rem; }
+.notes h1 { font: 700 2.6rem/1 var(--display); font-stretch: 78%; text-transform: uppercase; margin: 0 0 1rem; letter-spacing: -.005em; }
+.notes h2 { font: 700 1.35rem/1.1 var(--display); font-stretch: 82%; text-transform: uppercase; letter-spacing: .02em; margin: 2.25rem 0 .75rem; }
+.notes p, .notes li { color: #3c3b38; text-wrap: pretty; }
+.notes ol { padding-left: 1.3rem; margin: 0; }
+.notes li { margin-block: .55rem; padding-left: .25rem; }
+.notes li::marker { font-family: var(--display); font-weight: 700; color: var(--primary); }
+.notes .reply { margin-top: 2rem; padding: 1rem 1.15rem; background: var(--surface); border: 1px solid var(--outline); border-radius: 12px; }
+
+/* ---------- App shell ---------- */
+.app {
+  position: relative; height: 100%; overflow: hidden;
+  border-radius: 34px; background: var(--surface);
+  isolation: isolate;
+}
+.screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: var(--surface);
+  animation: enter .28s var(--ease);
+}
+.screen[hidden] { display: none; }
+.screen.back { animation-name: enter-back; }
+@keyframes enter { from { opacity: 0; transform: translateX(24px); } }
+@keyframes enter-back { from { opacity: 0; transform: translateX(-24px); } }
+
+.topbar {
+  display: flex; align-items: center; gap: .25rem;
+  min-height: 64px; padding: 8px 4px 8px 12px; flex: none;
+}
+.topbar h1, .topbar h2 { margin: 0; flex: 1; font: 700 1.375rem/1.2 var(--display); font-stretch: 85%; letter-spacing: .005em; }
+.topbar .logo { width: 30px; height: 30px; border-radius: 8px; margin: 0 6px 0 2px; }
+.icon-btn {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border: 0; border-radius: 50%; background: none; color: var(--on-surface-variant);
+}
+.icon-btn:hover { background: rgb(29 30 33 / .06); }
+.icon-btn:active { background: rgb(29 30 33 / .12); }
+
+.search { display: flex; align-items: center; gap: .25rem; margin: 0 12px 8px; padding: 0 4px 0 14px; height: 52px; border-radius: 26px; background: var(--surface-2); }
+.search[hidden] { display: none; }
+.search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 1rem; }
+.search input::placeholder { color: var(--on-surface-variant); }
+
+.tabs {
+  display: flex; gap: 0; overflow-x: auto; flex: none;
+  border-bottom: 1px solid var(--outline); padding: 0 8px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative; display: flex; align-items: center; gap: 6px;
+  height: 48px; padding: 0 14px; border: 0; background: none;
+  color: var(--on-surface-variant); font-weight: 500; font-size: .9375rem; white-space: nowrap;
+}
+.tab[aria-selected="true"] { color: var(--primary); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--primary); }
+.badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--open); color: #fff; font-size: .75rem; font-weight: 600; line-height: 20px; text-align: center; }
+
+.filters { display: flex; gap: 8px; padding: 12px 16px 4px; flex: none; overflow-x: auto; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.filters .chip { white-space: nowrap; }
+.filters .sep { flex: none; width: 1px; margin: 6px 2px; background: var(--outline); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+  border: 1px solid var(--outline); border-radius: 8px; background: none;
+  font-size: .875rem; font-weight: 500; color: var(--on-surface-variant);
+}
+.chip[aria-pressed="true"], .chip[aria-checked="true"] { background: #fde3c2; border-color: #fde3c2; color: var(--ink); }
+.chip svg.i { width: 18px; height: 18px; }
+
+.list { flex: 1; overflow-y: auto; padding: 0 12px 104px; overscroll-behavior: contain; }
+.day { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 20px 4px 8px; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--on-surface-variant); }
+.day-sum { text-transform: none; letter-spacing: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pending {
+  display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 0; padding: 12px 8px 12px 12px;
+  border: 1px solid #f1c3bc; border-radius: 16px; background: var(--open-container); color: var(--on-surface); text-align: left;
+}
+.pending-n { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--open); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pending-txt { flex: 1; min-width: 0; }
+.pending b { font-weight: 600; }
+.pending svg.i { color: var(--open); }
+.pending.review { background: #fde3c2; border-color: #f6c98f; }
+.pending.review .pending-n { background: var(--primary); }
+.pending.review svg.i { color: var(--primary); }
+.sync { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 16px; background: var(--done-container); color: var(--done); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.sync svg.i { width: 18px; height: 18px; }
+.sync.off { background: var(--surface-2); color: var(--on-surface-variant); }
+.list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.card {
+  display: block; width: 100%; text-align: left; padding: 14px 16px;
+  border: 1px solid var(--outline); border-radius: 16px; background: #fff;
+  transition: background .15s;
+}
+.card:hover { background: #fffaf3; }
+.card.new { animation: flash 1.6s var(--ease); }
+@keyframes flash { 0%, 30% { background: #fde3c2; border-color: var(--primary-container); } }
+.card-head { display: flex; align-items: flex-start; gap: 8px; }
+.card-title { flex: 1; font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
+.meta { display: block; margin-top: 2px; font-size: .875rem; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.status { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 6px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.status.open { background: var(--open-container); color: var(--open); }
+.status.done { background: var(--done-container); color: var(--done); }
+.status.wait { background: var(--surface-2); color: var(--on-surface-variant); }
+.status.review { background: #fde3c2; color: var(--primary); }
+.lines { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin-top: 10px; font-size: .9375rem; line-height: 1.4; }
+.lines dt { font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--on-surface-variant); padding-top: 2px; }
+.lines dd { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lines dd.none { color: var(--open); font-style: italic; }
+.empty { margin: 48px 24px; text-align: center; color: var(--on-surface-variant); }
+.say { padding: 12px 14px; border-radius: 12px; background: rgb(255 255 255 / .07); }
+.say-head { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 10px; color: #d8d3ca; font-size: .9375rem; }
+.say-head b { color: #fff; font-weight: 600; }
+.say-head span:last-child { font-variant-numeric: tabular-nums; }
+.say ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.say li { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 6px; border: 1px solid rgb(255 255 255 / .2); border-radius: 16px; color: #d8d3ca; font-size: .875rem; transition: background .2s, color .2s, border-color .2s; }
+.say .t { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid rgb(255 255 255 / .4); border-radius: 50%; }
+.say .t svg.i { width: 13px; height: 13px; stroke-width: 3.2; opacity: 0; }
+.say li.done { background: var(--primary-container); border-color: var(--primary-container); color: var(--ink); font-weight: 500; }
+.say li.done .t { background: var(--ink); border-color: var(--ink); color: var(--primary-container); }
+.say li.done .t svg.i { opacity: 1; }
+.say li.pop { animation: pop .4s var(--ease); }
+@keyframes pop { 40% { transform: scale(1.1); } }
+.timer-sub { margin: 0; text-align: center; color: #a39d93; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.stop.ready { animation: ready 1s var(--ease) 2; }
+@keyframes ready { 50% { box-shadow: 0 0 0 18px rgb(247 148 30 / .3); } }
+
+.fab {
+  position: absolute; right: 16px; bottom: 20px; z-index: 2;
+  display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 24px 0 20px;
+  border: 0; border-radius: 20px; background: var(--primary-container); color: var(--on-primary-container);
+  font-size: 1.0625rem; font-weight: 600;
+  box-shadow: 0 6px 14px -4px rgb(29 30 33 / .35), 0 2px 4px rgb(29 30 33 / .15);
+  transition: transform .15s var(--ease), box-shadow .15s;
+}
+.fab:hover { box-shadow: 0 10px 20px -6px rgb(29 30 33 / .4), 0 2px 4px rgb(29 30 33 / .15); }
+.fab:active { transform: scale(.96); }
+.fab svg.i { width: 28px; height: 28px; }
+
+.menu { position: absolute; top: 56px; right: 12px; z-index: 5; min-width: 230px; padding: 8px 0; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px -6px rgb(29 30 33 / .3); }
+.menu[hidden] { display: none; }
+.menu button { display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0 16px; border: 0; background: none; text-align: left; }
+.menu button:hover { background: var(--surface-1); }
+
+.snackbar {
+  position: absolute; left: 12px; right: 12px; bottom: 96px; z-index: 6;
+  padding: 14px 16px; border-radius: 8px; background: var(--charcoal); color: #f5f2ed; font-size: .9375rem;
+  box-shadow: 0 6px 16px -4px rgb(29 30 33 / .4);
+  transition: opacity .2s, transform .25s var(--ease);
+}
+.snackbar[data-show="false"] { opacity: 0; transform: translateY(12px); pointer-events: none; }
+#detail:not([hidden]):has(.bottom-bar:not([hidden])) ~ .snackbar { bottom: 140px; }
+
+/* ---------- Recording ---------- */
+#rec { background: var(--ink); color: #f5f2ed; }
+#rec .icon-btn { color: #f5f2ed; }
+#rec .icon-btn:hover { background: rgb(255 255 255 / .08); }
+.rec-state { display: flex; align-items: center; gap: 8px; flex: 1; font-weight: 500; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5a4a; animation: blink 1.2s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.rec-body { flex: 1; display: flex; flex-direction: column; padding: 8px 24px 0; min-height: 0; }
+.timer { margin: 24px 0 4px; font: 700 3.5rem/1 var(--display); font-stretch: 90%; font-variant-numeric: tabular-nums; text-align: center; }
+.wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 64px; }
+.wave i { width: 5px; height: 6px; border-radius: 3px; background: var(--primary-container); transition: height .09s linear; }
+.live { flex: 1; margin: 20px 0 0; overflow-y: auto; font-size: 1.125rem; line-height: 1.55; color: #f5f2ed; }
+.live:empty::before { content: "A ouvir…"; color: #9d978d; }
+.live .last { color: #b8b2a8; }
+.rec-actions { display: grid; justify-items: center; gap: 10px; padding: 16px 24px 24px; }
+.stop {
+  display: grid; place-items: center; width: 84px; height: 84px; border: 0; border-radius: 50%;
+  background: var(--primary-container); color: var(--ink);
+  box-shadow: 0 0 0 8px rgb(247 148 30 / .18);
+}
+.stop svg { width: 30px; height: 30px; fill: currentColor; stroke: none; }
+.stop-label { font-weight: 500; }
+.text-btn { height: 48px; padding: 0 12px; border: 0; background: none; color: var(--primary); font-weight: 600; border-radius: 24px; }
+#rec .text-btn { color: var(--primary-container); }
+.text-btn.danger { color: #a8231b; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
+.snackbar { display: flex; align-items: center; gap: 12px; }
+.snackbar span { flex: 1; }
+.snackbar button { border: 0; background: none; color: #f7941e; font-weight: 600; font-size: .9375rem; padding: 4px 0; }
+.filter-note { display: flex; align-items: center; justify-content: space-between; margin: 0 4px; color: var(--ink-variant, #57554f); font-size: .875rem; }
+.news { margin: 8px 12px 0; padding: 12px 4px 0 14px; border-radius: 12px; background: #fde3c2; border: 1px solid var(--outline, #d6cec2); }
+.news[hidden] { display: none; }
+.news p { margin: 4px 10px 0 0; font-size: .9375rem; line-height: 1.4; }
+.news .row { display: flex; justify-content: flex-end; }
+.text-btn:hover { background: rgb(201 106 0 / .08); }
+
+/* ---------- Processing ---------- */
+#proc { justify-content: center; align-items: center; padding: 32px; }
+.proc-mark { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 24px; background: #fde3c2; color: var(--primary); animation: spin 2.4s var(--ease) infinite; }
+.proc-mark svg.i { width: 36px; height: 36px; }
+@keyframes spin { 50% { transform: rotate(90deg) scale(.92); } 100% { transform: rotate(180deg); } }
+#proc h2 { font: 700 1.5rem/1.2 var(--display); font-stretch: 85%; margin: 24px 0 4px; text-align: center; }
+.proc-step { margin: 0 0 20px; color: var(--on-surface-variant); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.steps li { display: flex; align-items: center; gap: 12px; color: var(--on-surface-variant); }
+.steps li .s { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--outline); }
+.steps li .s svg.i { width: 16px; height: 16px; stroke-width: 3; opacity: 0; }
+.steps li.now { color: var(--on-surface); font-weight: 500; }
+.steps li.now .s { border-color: var(--primary); border-right-color: transparent; animation: turn .8s linear infinite; }
+.steps li.ok { color: var(--on-surface); }
+.steps li.ok .s { border-color: var(--done); background: var(--done); color: #fff; }
+.steps li.ok .s svg.i { opacity: 1; }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+/* ---------- Review / detail ---------- */
+.scroll { flex: 1; overflow-y: auto; padding: 0 16px 24px; overscroll-behavior: contain; }
+.ai-note { display: flex; gap: 10px; padding: 12px 14px; margin: 0 0 16px; border-radius: 12px; background: #fde3c2; font-size: .9375rem; line-height: 1.4; }
+.ai-note svg.i { color: var(--primary); width: 20px; height: 20px; margin-top: 1px; }
+.ai-note[hidden] { display: none; }
+.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field > span, .field legend { font-size: .875rem; font-weight: 500; color: var(--on-surface-variant); padding: 0; }
+.lab { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
+.tag { padding: 2px 8px; border-radius: 6px; font-size: .75rem; font-weight: 600; }
+.tag:empty { display: none; }
+.tag.ai { background: #fde3c2; color: var(--primary); }
+.tag.miss { background: var(--open-container); color: var(--open); }
+.derived { margin: 0; font-size: .875rem; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.when-row { display: flex; align-items: center; gap: 12px; }
+.field .when-row input { width: 9.5rem; }
+.stepper { display: flex; align-items: center; gap: 4px; width: max-content; padding: 4px; border: 1px solid #b9b0a3; border-radius: 28px; background: #fff; }
+.stepper output { min-width: 108px; text-align: center; font-weight: 600; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.stepper .icon-btn { color: var(--on-surface); }
+.stepper .icon-btn:disabled { opacity: .38; cursor: default; background: none; }
+.form-progress { display: flex; align-items: center; gap: 12px; padding: 0 16px 12px; flex: none; font-size: .875rem; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.form-progress b { color: var(--on-surface); font-weight: 600; }
+.form-progress .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.form-progress .bar i { display: block; height: 100%; border-radius: 3px; background: var(--done); transition: width .3s var(--ease); }
+fieldset.field { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+.field input, .field textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid #b9b0a3; border-radius: 8px; background: #fff;
+  font-size: 1rem; line-height: 1.4; resize: none;
+}
+.field textarea { min-height: 76px; field-sizing: content; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.field .err { color: var(--open); font-size: .875rem; }
+.field .err:empty { display: none; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #b9b0a3; border-radius: 24px; overflow: hidden; }
+.seg button { height: 48px; border: 0; background: #fff; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button + button { border-left: 1px solid #b9b0a3; }
+.seg button[aria-checked="true"] { background: #fde3c2; }
+.seg svg.i { width: 18px; height: 18px; display: none; }
+.seg button[aria-checked="true"] svg.i { display: block; }
+.outline-btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border: 1px solid #b9b0a3; border-radius: 24px; background: none; font-weight: 500; color: var(--primary); }
+.outline-btn svg.i { width: 20px; height: 20px; }
+details.orig { margin-top: 8px; border-top: 1px solid var(--outline); padding-top: 8px; }
+details.orig summary { display: flex; align-items: center; min-height: 48px; font-weight: 500; cursor: pointer; color: var(--primary); }
+details.orig p { margin: 8px 0 0; color: #3c3b38; font-style: italic; }
+.player { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 28px; background: var(--surface-1); }
+.player .icon-btn { background: var(--primary-container); color: var(--ink); width: 44px; height: 44px; }
+.player .icon-btn svg { fill: currentColor; stroke: none; width: 20px; height: 20px; }
+.track { flex: 1; height: 4px; border-radius: 2px; background: var(--outline); overflow: hidden; }
+.track b { display: block; height: 100%; width: 0; background: var(--primary); }
+.player small { font-variant-numeric: tabular-nums; color: var(--on-surface-variant); }
+.bottom-bar { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid var(--outline); flex: none; background: var(--surface); }
+.bottom-bar.stack { flex-direction: column; }
+.bar-hint { margin: 0 0 4px; text-align: center; font-size: .875rem; color: var(--on-surface-variant); }
+.filled { height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--ink); color: #fff; font-weight: 600; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; }
+.filled:hover { background: #34353a; }
+.filled svg.i { width: 22px; height: 22px; }
+.filled.wide { width: 100%; justify-content: center; }
+
+.d-title { font: 700 1.75rem/1.1 var(--display); font-stretch: 82%; margin: 4px 0 8px; }
+.d-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 16px 0 20px; padding: 14px 16px; border-radius: 12px; background: var(--surface-1); font-size: .9375rem; }
+.d-meta dt { color: var(--on-surface-variant); }
+.d-meta dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.d-block { margin-bottom: 18px; }
+.d-block h3 { margin: 0 0 4px; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--on-surface-variant); }
+.d-block p { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+.d-block p.none { color: var(--open); font-style: italic; }
+.photos { display: flex; flex-wrap: wrap; gap: 8px; }
+.photos img { width: 88px; height: 88px; object-fit: cover; border: 1px solid var(--outline); border-radius: 10px; }
+.photos:empty { display: none; }
+.photo-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-btns label { position: relative; cursor: pointer; }
+.photo-btns input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.photo-btns label:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { position: relative; padding: 0 0 14px 24px; font-size: .9375rem; line-height: 1.4; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--on-surface-variant); }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 20px; bottom: 2px; width: 1px; background: var(--outline); }
+.timeline li.wait::before { background: var(--open); }
+.timeline li.ok::before { background: var(--done); }
+.timeline li.edit::before { background: var(--primary); }
+.timeline time { margin-right: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Phone-sized screens: the prototype is the page ---------- */
+@media (max-width: 760px) {
+  body { background: var(--surface); }
+  .stage { display: block; padding: 0; }
+  .device { position: relative; top: 0; width: 100%; height: calc(100dvh - 40px); border: 0; border-radius: 0; box-shadow: none; }
+  .proto-bar .long { display: none; }
+  .app { border-radius: 0; }
+  .notes { padding: 2rem 1.25rem 3rem; border-top: 1px solid var(--outline); }
+  .notes h1 { font-size: 2.1rem; }
+}
+@media (min-width: 761px) { .proto-bar a { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9 19.5 11 13.9 13 12 18.5 10.1 13 4.5 11 10.1 9z"/><path d="M19 3v3m-1.5-1.5h3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14.5 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5v5.5h5.5M8.5 13h7m-7 4h7"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 11a3.75 3.75 0 0 1-.5 7.5z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 11a3.75 3.75 0 0 1-.5 7.5z"/><path d="M3 3l18 18"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <strong>Protótipo</strong><span>Dados de exemplo<span class="long">, nada é guardado</span></span>
+  <a href="#notas">Perguntas</a>
+</div>
+
+<main class="stage">
+  <div class="device">
+    <div class="app" id="app">
+
+      <!-- List -->
+      <section class="screen" id="list-screen" aria-label="Ocorrências">
+        <header class="topbar">
+          <img class="logo" src="icon.png" alt="">
+          <h1>Ocorrências</h1>
+          <button class="sync" id="sync"></button>
+          <button class="icon-btn" id="search-btn" aria-label="Procurar"><svg class="i"><use href="#i-search"/></svg></button>
+          <button class="icon-btn" id="more-btn" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="menu" id="menu" role="menu" hidden>
+          <button role="menuitem" id="export-btn"><svg class="i"><use href="#i-file"/></svg>Exportar (Excel)</button>
+          <button role="menuitem" data-later="Relatório semanal em PDF"><svg class="i"><use href="#i-file"/></svg>Relatório da semana (PDF)</button>
+          <button role="menuitem" data-later="Gerir secções e máquinas"><svg class="i"><use href="#i-tune"/></svg>Secções e máquinas</button>
+        </div>
+        <label class="search" id="search" hidden>
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Máquina, avaria, peça…" aria-label="Procurar ocorrências">
+          <button class="icon-btn" id="search-close" type="button" aria-label="Fechar pesquisa"><svg class="i"><use href="#i-close"/></svg></button>
+        </label>
+        <nav class="tabs" role="tablist" id="tabs" aria-label="Sectores"></nav>
+        <div class="filters" role="group" aria-label="Filtros">
+          <button class="chip" data-f="all" aria-pressed="true">Todas</button>
+          <button class="chip" data-f="open" aria-pressed="false">Em aberto</button>
+          <button class="chip" data-f="done" aria-pressed="false">Resolvidas</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="chip" data-t="mec" aria-pressed="false">Mecânica</button>
+          <button class="chip" data-t="ele" aria-pressed="false">Eléctrica</button>
+        </div>
+        <div class="news" id="news">
+          <b>Novidades</b>
+          <p>• Menu › Exportar: todas as ocorrências numa tabela que abre no Excel, com ou sem fotografias.</p>
+          <p>• Apagou por engano? Toque em Desfazer logo a seguir.</p>
+          <div class="row"><button class="text-btn" id="news-close">Fechar</button></div>
+        </div>
+        <div class="list" id="list"></div>
+        <button class="fab" id="fab"><svg class="i"><use href="#i-mic"/></svg>Gravar ocorrência</button>
+      </section>
+
+      <!-- Recording -->
+      <section class="screen" id="rec" aria-label="A gravar" hidden>
+        <header class="topbar">
+          <span class="rec-state"><span class="dot"></span><span id="rec-title">A gravar</span></span>
+          <button class="icon-btn" data-back aria-label="Cancelar gravação"><svg class="i"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="rec-body">
+          <div class="say" id="say"><p class="say-head"><b id="say-title">Diga</b><span id="say-count"></span></p><ul id="say-list"></ul></div>
+          <div class="timer" id="timer" aria-live="off">0:00</div>
+          <p class="timer-sub" id="timer-sub"></p>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <p class="live" id="live" aria-live="polite"></p>
+        </div>
+        <div class="rec-actions">
+          <button class="stop" id="stop" aria-labelledby="stop-label"><svg><use href="#i-stop"/></svg></button>
+          <span class="stop-label" id="stop-label">Parar e resumir</span>
+          <button class="text-btn" id="type-instead"><svg class="i" style="vertical-align:-6px;margin-right:6px"><use href="#i-pencil"/></svg>Escrever em vez de falar</button>
+        </div>
+      </section>
+
+      <!-- Processing -->
+      <section class="screen" id="proc" aria-label="A processar" hidden>
+        <div class="proc-mark"><svg class="i"><use href="#i-spark"/></svg></div>
+        <h2>A preparar a ficha</h2>
+        <p class="proc-step" id="proc-step" aria-live="polite"></p>
+        <ol class="steps" id="steps">
+          <li><span class="s"><svg class="i"><use href="#i-check"/></svg></span>Transcrever a gravação</li>
+          <li><span class="s"><svg class="i"><use href="#i-check"/></svg></span>Resumir avaria e solução</li>
+          <li><span class="s"><svg class="i"><use href="#i-check"/></svg></span>Preencher os campos</li>
+        </ol>
+      </section>
+
+      <!-- Review -->
+      <section class="screen" id="review" aria-label="Rever ocorrência" hidden>
+        <header class="topbar">
+          <button class="icon-btn" id="rv-close" aria-label="Descartar"><svg class="i"><use href="#i-close"/></svg></button>
+          <h2 id="review-title">Rever e guardar</h2>
+        </header>
+        <div class="form-progress"><span id="fp-text"></span><span class="bar" aria-hidden="true"><i id="fp-bar"></i></span></div>
+        <form class="scroll" id="form" novalidate>
+          <p class="ai-note" id="ai-note"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span id="ai-text"></span></p>
+          <fieldset class="field"><legend class="lab">Sector <span class="tag" data-tag="sec"></span></legend><div class="chips" id="f-sec" role="radiogroup" aria-label="Sector"></div></fieldset>
+          <fieldset class="field"><legend class="lab">Máquina <span class="tag" data-tag="equip"></span></legend>
+            <div class="chips" id="f-machines" role="radiogroup" aria-label="Máquina"></div>
+            <input id="f-equip" autocomplete="off" placeholder="Nome da máquina" aria-label="Outra máquina" hidden>
+          </fieldset>
+          <fieldset class="field"><legend class="lab">Tipo de avaria <span class="tag" data-tag="type"></span></legend>
+            <div class="seg" role="radiogroup" aria-label="Tipo de avaria" id="f-type">
+              <button type="button" role="radio" data-v="mec" aria-checked="false"><svg class="i"><use href="#i-check"/></svg>Mecânica</button>
+              <button type="button" role="radio" data-v="ele" aria-checked="false"><svg class="i"><use href="#i-check"/></svg>Eléctrica</button>
+            </div>
+          </fieldset>
+          <label class="field"><span class="lab">Evento, em poucas palavras <span class="tag" data-tag="title"></span></span><input id="f-title" autocomplete="off" placeholder="Ex.: Correia rasgada"></label>
+          <label class="field"><span class="lab">Avaria <span class="tag" data-tag="avaria"></span></span><textarea id="f-avaria" rows="2" placeholder="O que avariou e como se notou"></textarea><span class="err" id="e-avaria"></span></label>
+          <label class="field"><span class="lab">Solução <span class="tag" data-tag="sol"></span></span><textarea id="f-sol" rows="2" placeholder="Vazio: fica em aberto até gravar a solução"></textarea></label>
+          <fieldset class="field"><legend class="lab">Imagens de suporte <span class="derived" id="photo-count"></span></legend>
+            <div class="photos" id="f-photos"></div>
+            <div class="photo-btns">
+              <label class="outline-btn"><input type="file" accept="image/*" capture="environment" id="f-cam"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Tirar fotografia</label>
+              <label class="outline-btn"><input type="file" accept="image/*" multiple id="f-gal"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg>Da galeria</label>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend class="lab">Quando <span class="tag" data-tag="when"></span></legend>
+            <div class="chips" id="f-day" role="radiogroup" aria-label="Dia"></div>
+            <div class="when-row">
+              <input id="f-date" type="date" aria-label="Outro dia" hidden>
+              <input id="f-time" type="time" aria-label="Hora">
+            </div>
+            <p class="derived" id="when-derived"></p>
+          </fieldset>
+          <fieldset class="field"><legend class="lab">Tempo parado <span class="tag" data-tag="stop"></span></legend>
+            <div class="stepper">
+              <button type="button" class="icon-btn" id="stop-minus" aria-label="Menos tempo"><svg class="i"><use href="#i-minus"/></svg></button>
+              <output id="stop-val" aria-live="polite"></output>
+              <button type="button" class="icon-btn" id="stop-plus" aria-label="Mais tempo"><svg class="i"><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="chips" id="f-stop" role="radiogroup" aria-label="Tempo parado"></div>
+            <p class="derived" id="stop-derived"></p>
+          </fieldset>
+          <fieldset class="field"><legend>Estado</legend>
+            <div class="seg" role="radiogroup" aria-label="Estado" id="f-state">
+              <button type="button" role="radio" data-v="done" aria-checked="true"><svg class="i"><use href="#i-check"/></svg>Resolvida</button>
+              <button type="button" role="radio" data-v="open" aria-checked="false"><svg class="i"><use href="#i-check"/></svg>Em aberto</button>
+            </div>
+          </fieldset>
+          <details class="orig" id="orig">
+            <summary>Ouvir e ler a gravação original</summary>
+            <div class="player"><button type="button" class="icon-btn play" aria-label="Ouvir"><svg><use href="#i-play"/></svg></button><span class="track"><b></b></span><small class="dur">0:00</small></div>
+            <p id="orig-text"></p>
+          </details>
+          <button type="button" class="text-btn danger" id="rv-delete" hidden><svg class="i"><use href="#i-trash"/></svg>Apagar ocorrência</button>
+        </form>
+        <div class="bottom-bar">
+          <button class="text-btn" id="rv-leave">Descartar</button>
+          <button class="filled" id="save"><svg class="i"><use href="#i-check"/></svg>Guardar</button>
+        </div>
+      </section>
+
+      <!-- Detail -->
+      <section class="screen" id="detail" aria-label="Ocorrência" hidden>
+        <header class="topbar">
+          <button class="icon-btn" data-back aria-label="Voltar"><svg class="i"><use href="#i-back"/></svg></button>
+          <h2>Ocorrência</h2>
+          <button class="icon-btn" id="del-btn" aria-label="Apagar"><svg class="i"><use href="#i-trash"/></svg></button>
+          <button class="icon-btn" id="edit-btn" aria-label="Editar"><svg class="i"><use href="#i-pencil"/></svg></button>
+        </header>
+        <div class="scroll" id="detail-body"></div>
+        <div class="bottom-bar stack" id="detail-bar" hidden>
+          <p class="bar-hint">3 perguntas: o que era, o que fez e quanto tempo parou.</p>
+          <button class="filled wide" id="add-sol"><svg class="i"><use href="#i-mic"/></svg>Gravar a solução</button>
+        </div>
+        <div class="bottom-bar stack" id="review-bar" hidden>
+          <p class="bar-hint">A IA preencheu esta ficha quando voltou a rede. Está certa?</p>
+          <div class="row"><button class="text-btn" id="rv-fix">Corrigir</button><button class="filled" id="rv-ok"><svg class="i"><use href="#i-check"/></svg>Está certa</button></div>
+        </div>
+      </section>
+
+      <div class="snackbar" id="snack" role="status" data-show="false"></div>
+    </div>
+  </div>
+
+  <aside class="notes" id="notas">
+    <h1>Livro de Ocorrências</h1>
+    <p>Protótipo da app para registar as avarias da fábrica e as soluções, por sector. Fala-se para o telemóvel e a IA escreve a ficha. Aqui a voz e a IA são simuladas e nada fica guardado: serve só para ver o funcionamento e dar opinião.</p>
+    <p><b>Nova versão</b> com as suas respostas: os 7 sectores, mecânica ou eléctrica, fotografias e cronologia. Funciona <b>sem rede</b>: grava no telemóvel e sincroniza quando houver internet. Todos os que têm a app (10 pessoas ou mais) veem e <b>editam</b> os registos, e cada alteração fica na cronologia com o nome de quem a fez.</p>
+
+    <h2>Experimente</h2>
+    <ol>
+      <li>Toque em <b>Gravar ocorrência</b>, deixe correr a gravação de exemplo e toque em parar.</li>
+      <li>Veja a ficha que a IA preencheu e junte uma fotografia: no telemóvel abre mesmo a câmara.</li>
+      <li>Abra a avaria do <b>Forno</b> que está em aberto, grave a solução e veja a cronologia.</li>
+      <li>Use os separadores dos sectores e os filtros <b>Mecânica</b> e <b>Eléctrica</b>.</li>
+      <li>Toque na <b>nuvem verde</b> (em cima) para simular a fábrica sem rede. Grave uma avaria e depois toque outra vez para a rede voltar: a IA preenche a ficha e pede-lhe para rever.</li>
+      <li>Abra a avaria da <b>Extrusora</b>: a cronologia mostra que o Mário editou a solução. Edite uma ficha (lápis, em cima) e veja a sua alteração aparecer.</li>
+    </ol>
+
+    <h2>Próximo passo</h2>
+    <p>Com as suas respostas o protótipo fica fechado. Segue-se a app a sério: primeiro a versão escrita, que já funciona sem rede, depois a voz.</p>
+    <p class="reply">Se alguma coisa não estiver certa, diga por WhatsApp, por escrito ou por áudio.</p>
+  </aside>
+</main>
+
+<script>
+const SECTIONS = [
+  { id: "fab", name: "Fabricação" },
+  { id: "estufa", name: "Estufa" },
+  { id: "carga", name: "Carga de vagonas" },
+  { id: "entrada", name: "Entrada forno" },
+  { id: "forno", name: "Forno" },
+  { id: "saida", name: "Saída forno" },
+  { id: "descarga", name: "Descarga" },
+];
+const TYPES = { mec: "Mecânica", ele: "Eléctrica" };
+const STOP_PRESETS = [[0, "Não parou"], [15, "15 min"], [30, "30 min"], [60, "1 h"]];
+const secName = id => SECTIONS.find(s => s.id === id)?.name ?? "Sem sector";
+
+function at(daysAgo, hhmm) {
+  const d = new Date(); d.setDate(d.getDate() - daysAgo);
+  const [h, m] = hhmm.split(":"); d.setHours(+h, +m, 0, 0); return d;
+}
+
+let seq = 0;
+const entries = [
+  { sec: "forno", type: "ele", when: at(0, "06:15"), equip: "Queimador 3", title: "Queimador 3 sem chama",
+    avaria: "O queimador 3 apagou e não volta a acender. A zona de cozedura está a perder temperatura.", sol: "", stop: null, open: true,
+    said: "Forno, queimador três. Apagou às seis e pouco e não volta a acender, já tentei duas vezes. A temperatura na zona de cozedura está a descer. Deve ser o elétrodo ou a válvula de gás.", secs: 19 },
+  { sec: "fab", type: "mec", when: at(0, "07:40"), equip: "Extrusora", title: "Fieira entupida",
+    avaria: "Pedras na argila entupiram a fieira do tijolo 30x20x15.", sol: "Fieira desmontada e limpa. Pedido para reforçar a crivagem da argila.", stop: 45, open: false,
+    said: "Fabricação, extrusora. A fieira do trinta por vinte por quinze entupiu com pedras. Desmontámos e limpámos. Pedi para crivarem melhor a argila. Parámos uns quarenta e cinco minutos.", secs: 22,
+    edits: [{ who: "Mário", at: at(0, "09:20"), what: ["Solução"] }] },
+  { sec: "carga", type: "mec", when: at(1, "14:20"), equip: "Carregadora de vagonas", title: "Garra desalinhada",
+    avaria: "A garra pousava as peças fora do sítio e partia tijolos na vagona.", sol: "Guias da garra apertadas e posição reajustada.", stop: 80, open: false,
+    said: "Carga de vagonas, carregadora. A garra estava a pousar fora do sítio e partiu tijolos. Apertei as guias e reajustei a posição. Uma hora e vinte parados.", secs: 21 },
+  { sec: "descarga", type: "mec", when: at(1, "09:05"), equip: "Empilhador 2", title: "Fuga de óleo hidráulico",
+    avaria: "Fuga na mangueira do elevador. Os garfos desciam sozinhos com carga.", sol: "Mangueira substituída e óleo atestado.", stop: 30, open: false, photos: ["empilhador.webp"],
+    said: "Descarga, empilhador dois. Fuga de óleo na mangueira do elevador, os garfos desciam sozinhos. Troquei a mangueira e atestei o óleo. Meia hora.", secs: 15 },
+  { sec: "estufa", type: "mec", when: at(2, "16:50"), equip: "Ventilador 4", title: "Rolamento com ruído",
+    avaria: "Ventilador 4 com ruído forte e vibração.", sol: "Rolamento substituído e lubrificado. Vigiar durante a próxima semana.", stop: 120, open: false,
+    said: "Estufa, ventilador quatro. Muito barulho e vibração, era o rolamento. Trocámos e lubrificámos. Duas horas. Temos de vigiar esta semana.", secs: 18,
+    edits: [{ who: "João", at: at(1, "08:05"), what: ["Tipo", "Avaria"] }] },
+  { sec: "entrada", type: "ele", when: at(3, "11:30"), equip: "Empurrador hidráulico", title: "Motor disparou o térmico",
+    avaria: "O motor do empurrador disparou o térmico e as vagonas não entravam no forno.", sol: "Contactor com os contactos queimados substituído. Térmico rearmado.", stop: 25, open: false,
+    said: "Entrada do forno, empurrador. O motor disparou o térmico, as vagonas não entravam. Troquei o contactor que tinha os contactos queimados e rearmei. Vinte e cinco minutos.", secs: 16 },
+  { sec: "saida", type: "ele", when: at(4, "08:10"), equip: "Ventilador de arrefecimento", title: "Ventilador não arranca",
+    avaria: "O ventilador de arrefecimento à saída do forno não arrancava.", sol: "Fusível queimado substituído no quadro.", stop: 15, open: false,
+    said: "Saída do forno, o ventilador de arrefecimento não arrancava. Era um fusível queimado no quadro, troquei. Quinze minutos.", secs: 13 },
+].map(e => ({ photos: [], edits: [], by: "Paulo", ...e, id: ++seq, synced: true, solvedAt: e.open ? null : new Date(e.when.getTime() + ((e.stop || 0) + 10) * 6e4) }));
+
+// Simulated dictation. `hit` is the word that ticks a checklist item as it is heard.
+const DEMO_NEW = {
+  said: "Fabricação. Às dez e meia o cortador automático começou a cortar os tijolos tortos. Era o fio de corte que estava partido e o esticador frouxo. Troquei o fio, afinei o esticador e testei com dez peças, ficou bom. Estivemos parados mais ou menos vinte minutos.",
+  say: [["Sector", "Fabricação."], ["Máquina", "cortador"], ["O que avariou", "partido"], ["O que fez", "Troquei"], ["Tempo parado", "minutos."]],
+  fill: { sec: "fab", type: "mec", time: "10:30", equip: "Cortador automático", title: "Tijolos cortados tortos",
+    avaria: "Fio de corte partido e esticador frouxo. Os tijolos saíam cortados tortos.",
+    sol: "Fio de corte substituído e esticador afinado. Testado com 10 peças, sem defeito.", stop: 20, open: false },
+};
+const DEMO_SOL = {
+  said: "Queimador três do forno. Era o elétrodo de ignição sujo e com folga. Limpei, acertei a distância e acendeu à primeira. A zona de cozedura esteve hora e meia abaixo da temperatura.",
+  say: [["O que era", "elétrodo"], ["O que fez", "Limpei,"], ["Tempo parado", "meia"]],
+  fill: { sol: "Elétrodo de ignição limpo e distância acertada. Acendeu à primeira.", stop: 90, open: false },
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const state = { tab: "all", filter: "all", type: null, q: "", current: null, mode: null, flash: null, online: true, syncing: false };
+// Time stamp for the timeline: the time alone today, the day name otherwise.
+const stamp = d => daysBack(d) === 0 ? hhmm(d) : `${WD[d.getDay()]} ${d.getDate()}, ${hhmm(d)}`;
+
+/* ---------- Formatting ---------- */
+const pad = n => String(n).padStart(2, "0");
+const hhmm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmtStop = m => m == null ? "" : m === 0 ? "Não parou" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}`;
+const fmtDur = s => `${Math.floor(s / 60)}:${pad(s % 60)}`;
+const addMin = (d, m) => new Date(d.getTime() + m * 6e4);
+const WD = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+const daysBack = d => Math.round((startOfDay(new Date()) - startOfDay(d)) / 864e5);
+function dayLabel(d) {
+  const diff = daysBack(d);
+  if (diff === 0) return "Hoje";
+  if (diff === 1) return "Ontem";
+  return d.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+}
+function fmtAgo(d) {
+  const m = Math.max(0, Math.round((Date.now() - d) / 6e4));
+  if (m < 1) return "agora mesmo";
+  if (m < 60) return `há ${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `há ${h} h${h < 6 && m % 60 ? " " + (m % 60) + " min" : ""}`;
+  const days = Math.round(h / 24);
+  return `há ${days} dia${days > 1 ? "s" : ""}`;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const statusChip = e => e.open
+  ? `<span class="status open">Em aberto ${fmtAgo(e.when)}</span>`
+  : `<span class="status done">Resolvida</span>`;
+const byNewest = (a, b) => b.when - a.when;
+const lastUsed = sec => [...new Set(entries.filter(e => e.sec === sec).sort(byNewest).map(e => e.equip))];
+
+/* ---------- List ---------- */
+function renderTabs() {
+  const tabs = [{ id: "all", name: "Todas" }, ...SECTIONS];
+  $("#tabs").innerHTML = tabs.map(t => {
+    const open = entries.filter(e => e.open && (t.id === "all" || e.sec === t.id)).length;
+    return `<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${state.tab === t.id}">${t.name}${open ? `<span class="badge" aria-label="${open} em aberto">${open}</span>` : ""}</button>`;
+  }).join("");
+}
+function card(e) {
+  if (e.queued) return `<li><button class="card${state.flash === e.id ? " new" : ""}" data-id="${e.id}">
+    <span class="card-head"><span class="card-title">Gravação de ${fmtDur(e.secs)}<span class="meta">${hhmm(e.when)} · guardada no telemóvel</span></span><span class="status wait">Por preencher</span></span>
+    <dl class="lines"><dd>A IA preenche a ficha quando houver rede.</dd></dl>
+  </button></li>`;
+  const nPh = e.photos.length;
+  const bits = [state.tab === "all" ? secName(e.sec) : null, hhmm(e.when), TYPES[e.type], e.stop ? "parado " + fmtStop(e.stop) : null, nPh ? `${nPh} ${nPh === 1 ? "foto" : "fotos"}` : null].filter(Boolean).join(" · ");
+  return `<li><button class="card${state.flash === e.id ? " new" : ""}" data-id="${e.id}">
+    <span class="card-head"><span class="card-title">${esc(e.equip)}<span class="meta">${bits}</span></span>${statusChip(e)}</span>
+    <dl class="lines"><dt>Avaria</dt><dd>${esc(e.avaria)}</dd><dt>Solução</dt>${e.sol ? `<dd>${esc(e.sol)}</dd>` : `<dd class="none">Por resolver</dd>`}</dl>
+  </button></li>`;
+}
+function renderList() {
+  renderTabs();
+  renderSync();
+  const q = state.q.trim().toLowerCase();
+  const inTab = entries.filter(e => state.tab === "all" || e.sec === state.tab);
+  const open = inTab.filter(e => e.open).sort((a, b) => a.when - b.when);
+  const shown = inTab
+    .filter(e => state.filter === "all" || (state.filter === "open") === e.open)
+    .filter(e => !state.type || e.type === state.type)
+    .filter(e => !q || [e.equip, e.title, e.avaria, e.sol, secName(e.sec), TYPES[e.type]].join(" ").toLowerCase().includes(q))
+    .sort(byNewest);
+  let html = "";
+  // A chip chosen off-screen (the row scrolls) must not silently hide entries.
+  const only = [state.type && TYPES[state.type], state.filter !== "all" && (state.filter === "open" ? "Em aberto" : "Resolvidas")].filter(Boolean);
+  if (only.length) html += `<p class="filter-note"><span>Só ${only.join(" · ")}</span><button class="text-btn" data-clear-filters>Mostrar todas</button></p>`;
+  const toReview = inTab.filter(e => e.review);
+  if (toReview.length && !q) {
+    const n = toReview.length;
+    html += `<button class="pending review" data-id="${toReview[0].id}">
+      <span class="pending-n">${n}</span>
+      <span class="pending-txt"><b>${n === 1 ? "Ficha preenchida pela IA, por rever" : "Fichas preenchidas pela IA, por rever"}</b><span class="meta">${esc(toReview[0].equip)}${n > 1 ? ` · e mais ${n - 1}` : ""}</span></span>
+      <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
+  }
+  if (open.length && state.filter === "all" && !q) {
+    const oldest = open[0];
+    const more = open.length > 1 ? ` · e mais ${open.length - 1}` : "";
+    html += `<button class="pending" ${open.length === 1 ? `data-id="${oldest.id}"` : `data-pending`}>
+      <span class="pending-n">${open.length}</span>
+      <span class="pending-txt"><b>${open.length === 1 ? "Avaria por resolver" : "Avarias por resolver"}</b><span class="meta">${esc(oldest.equip)}, ${fmtAgo(oldest.when)}${more}</span></span>
+      <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
+  }
+  if (!shown.length) {
+    $("#list").innerHTML = html + `<p class="empty">${q ? "Nada encontrado para “" + esc(state.q) + "”." : "Sem ocorrências aqui. Toque em Gravar para registar a primeira."}</p>`;
+    return;
+  }
+  const groups = [];
+  for (const e of shown) {
+    const label = dayLabel(e.when);
+    let g = groups[groups.length - 1];
+    if (!g || g.label !== label) groups.push(g = { label, items: [] });
+    g.items.push(e);
+  }
+  for (const g of groups) {
+    const mins = g.items.reduce((s, e) => s + (e.stop || 0), 0);
+    const n = g.items.length;
+    html += `<h2 class="day"><span>${g.label}</span><span class="day-sum">${n} ${n === 1 ? "registo" : "registos"}${mins ? ` · ${fmtStop(mins)} parado` : ""}</span></h2><ul>${g.items.map(card).join("")}</ul>`;
+  }
+  $("#list").innerHTML = html;
+  state.flash = null;
+}
+
+/* ---------- Navigation with system Back ---------- */
+const stack = ["list-screen"];
+function show(id, { push = true, back = false } = {}) {
+  $$(".screen").forEach(s => {
+    const on = s.id === id;
+    s.hidden = !on;
+    if (on) { s.classList.toggle("back", back); s.style.animation = "none"; s.offsetHeight; s.style.animation = ""; }
+  });
+  if (push) { stack.push(id); history.pushState({ d: stack.length }, ""); }
+  closeMenu();
+}
+function goBack() { history.back(); }
+function enter(id) {
+  if (id === "list-screen") renderList();
+  if (id === "detail") renderDetail();
+  show(id, { push: false, back: true });
+}
+// After saving, unwind history to the list, then re-push the screen we land on.
+let pending = null;
+addEventListener("popstate", () => {
+  if (pending) {
+    const id = pending; pending = null;
+    stack.length = 1;
+    if (id !== "list-screen") { stack.push(id); history.pushState({ d: 2 }, ""); }
+    enter(id);
+    return;
+  }
+  const leaving = stack.pop();
+  if (leaving === "rec") stopRecording();
+  if (leaving === "proc") clearTimeout(procTimer);
+  enter(stack[stack.length - 1] || "list-screen");
+});
+function resetTo(id) {
+  const depth = stack.length - 1;
+  if (!depth) { enter(id); return; }
+  pending = id;
+  history.go(-depth);
+}
+
+/* ---------- Snackbar ---------- */
+let snackTimer;
+function snack(msg, action) {
+  const s = $("#snack");
+  s.innerHTML = `<span>${esc(msg)}</span>${action ? `<button>${action.label}</button>` : ""}`;
+  if (action) s.querySelector("button").onclick = () => { s.dataset.show = "false"; action.run(); };
+  s.dataset.show = "true";
+  clearTimeout(snackTimer); snackTimer = setTimeout(() => s.dataset.show = "false", action ? 8000 : 3200);
+}
+document.addEventListener("click", e => {
+  const later = e.target.closest("[data-later]");
+  if (later) { closeMenu(); snack(`${later.dataset.later}: ideia para a versão final. Diga se precisa.`); }
+});
+
+/* ---------- Menu and search ---------- */
+function closeMenu() { $("#menu").hidden = true; $("#more-btn").setAttribute("aria-expanded", "false"); }
+$("#more-btn").onclick = e => { e.stopPropagation(); const m = $("#menu"); m.hidden = !m.hidden; $("#more-btn").setAttribute("aria-expanded", String(!m.hidden)); };
+document.addEventListener("click", e => { if (!e.target.closest("#menu, #more-btn")) closeMenu(); });
+$("#search-btn").onclick = () => { $("#search").hidden = false; $("#q").focus(); };
+$("#search-close").onclick = () => { $("#search").hidden = true; state.q = ""; $("#q").value = ""; renderList(); };
+$("#q").oninput = e => { state.q = e.target.value; renderList(); };
+
+function setFilter(f) {
+  state.filter = f;
+  $$("[data-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+  renderList();
+}
+$("#tabs").onclick = e => {
+  const t = e.target.closest("[data-tab]"); if (!t) return;
+  state.tab = t.dataset.tab; renderList();
+  $(`[data-tab="${state.tab}"]`).scrollIntoView({ inline: "nearest", block: "nearest" });
+};
+function setType(t) {
+  state.type = state.type === t ? null : t;
+  $$("[data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === state.type)));
+  renderList();
+}
+document.querySelector(".filters").onclick = e => {
+  const f = e.target.closest("[data-f]"); if (f) setFilter(f.dataset.f);
+  const t = e.target.closest("[data-t]"); if (t) setType(t.dataset.t);
+};
+$("#list").onclick = e => {
+  if (e.target.closest("[data-pending]")) { setFilter("open"); return; }
+  if (e.target.closest("[data-clear-filters]")) {
+    state.type = null; $$("[data-t]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    setFilter("all"); return;
+  }
+  const c = e.target.closest("[data-id]"); if (!c) return;
+  state.current = entries.find(x => x.id === +c.dataset.id);
+  if (state.current.queued) { snack(state.online ? "A preencher…" : "Sem rede. A IA preenche esta ficha quando a rede voltar."); return; }
+  renderDetail(); show("detail");
+};
+$$("[data-back]").forEach(b => b.onclick = goBack);
+
+/* ---------- Recording (simulated) ---------- */
+const bars = Array.from({ length: 30 }, () => document.createElement("i"));
+$("#wave").append(...bars);
+let recTimers = [], recStart = 0, sayItems = [];
+function renderSay(popIndex = -1) {
+  const done = sayItems.filter(x => x.done).length;
+  const all = done === sayItems.length;
+  $("#say-title").textContent = all ? "Tudo dito. Pode parar." : state.mode === "sol" ? "Diga o que falta" : "Diga";
+  $("#say-count").textContent = `${done} de ${sayItems.length}`;
+  $("#say-list").innerHTML = sayItems.map((x, i) =>
+    `<li class="${x.done ? "done" : ""}${i === popIndex ? " pop" : ""}"><span class="t"><svg class="i"><use href="#i-check"/></svg></span>${esc(x.label)}</li>`).join("");
+  $("#stop").classList.toggle("ready", all);
+}
+function startRecording(mode) {
+  state.mode = mode;
+  const script = mode === "sol" ? DEMO_SOL : DEMO_NEW;
+  const e = state.current;
+  // Solution mode already knows the section and machine, so the checklist never starts at zero.
+  sayItems = [
+    ...(mode === "sol" ? [{ label: secName(e.sec), done: true }, { label: e.equip.split(",").pop().trim(), done: true }] : []),
+    ...script.say.map(([label, hit]) => ({ label, hit, done: false })),
+  ];
+  $("#rec-title").textContent = mode === "sol" ? "A gravar a solução" : "A gravar";
+  const timed = entries.filter(x => x.secs);
+  const avg = Math.round(timed.reduce((s, x) => s + x.secs, 0) / timed.length);
+  $("#timer-sub").textContent = state.online ? `Os registos anteriores levaram em média ${fmtDur(avg)}` : "Sem rede: a gravação fica guardada no telemóvel";
+  $("#live").textContent = "";
+  $("#timer").textContent = "0:00";
+  renderSay();
+  show("rec");
+  recStart = Date.now();
+  const words = script.said.split(" ");
+  let i = 0;
+  recTimers.push(setInterval(() => { $("#timer").textContent = fmtDur(Math.floor((Date.now() - recStart) / 1000)); }, 250));
+  recTimers.push(setInterval(() => {
+    const talking = i < words.length;
+    bars.forEach((b, k) => b.style.height = (talking ? 8 + Math.random() * 52 * Math.sin((k + 1) / bars.length * Math.PI) : 4 + Math.random() * 4) + "px");
+  }, 90));
+  recTimers.push(setTimeout(function next() {
+    if (i >= words.length || $("#rec").hidden) return;
+    const word = words[i++];
+    $("#live").innerHTML = esc(words.slice(0, i - 1).join(" ")) + ` <span class="last">${esc(word)}</span>`;
+    $("#live").scrollTop = 1e6;
+    const hit = sayItems.findIndex(x => !x.done && x.hit === word);
+    if (hit >= 0) { sayItems[hit].done = true; renderSay(hit); }
+    recTimers.push(setTimeout(next, 150 + Math.random() * 170));
+  }, 500));
+}
+function stopRecording() { recTimers.forEach(t => { clearInterval(t); clearTimeout(t); }); recTimers = []; }
+$("#fab").onclick = () => startRecording("new");
+$("#add-sol").onclick = () => startRecording("sol");
+
+let procTimer;
+$("#stop").onclick = () => {
+  const secs = Math.max(8, Math.floor((Date.now() - recStart) / 1000));
+  stopRecording();
+  if (!state.online) {
+    // No network: keep the audio on the phone; the AI fills the entry after the next sync.
+    if (state.mode === "sol") {
+      Object.assign(state.current, { solQueued: true, synced: false });
+      resetTo("detail"); snack("Solução guardada no telemóvel. A IA escreve-a quando houver rede.");
+    } else {
+      const e = { id: ++seq, queued: true, synced: false, sec: null, type: null, equip: "Gravação por preencher", title: "", avaria: "", sol: "", stop: null, open: false, photos: [], edits: [], by: "Paulo", when: new Date(), secs };
+      entries.push(e); state.flash = e.id; state.tab = "all";
+      resetTo("list-screen"); snack("Gravação guardada no telemóvel. A IA preenche a ficha quando houver rede.");
+    }
+    return;
+  }
+  stack.pop(); stack.push("proc"); history.replaceState({ d: stack.length }, "");
+  show("proc", { push: false });
+  const items = [...$("#steps").children];
+  let k = 0;
+  (function step() {
+    items.forEach((li, j) => li.className = j < k ? "ok" : j === k ? "now" : "");
+    if (k < items.length) $("#proc-step").textContent = `Passo ${k + 1} de ${items.length}, faltam cerca de ${Math.ceil((items.length - k) * 0.75)} s`;
+    if (k++ < items.length) { procTimer = setTimeout(step, 750); return; }
+    procTimer = setTimeout(() => openReview(state.mode, secs), 350);
+  })();
+};
+$("#type-instead").onclick = () => {
+  stopRecording(); stack.pop(); stack.push("review"); history.replaceState({ d: stack.length }, "");
+  openReview(state.mode === "sol" ? "soltyped" : "typed");
+};
+
+/* ---------- Review form ---------- */
+const FIELDS = ["sec", "equip", "type", "title", "avaria", "sol", "when", "stop"];
+let draft = null;
+function answered(k) {
+  if (k === "when") return !!draft.time;
+  if (k === "stop") return draft.stop != null;
+  if (k === "sol") return !!draft.sol.trim() || draft.open;
+  return !!String(draft[k] || "").trim();
+}
+function touch(k) { draft.ai.delete(k); renderProgress(); }
+
+function renderProgress() {
+  const n = FIELDS.filter(answered).length;
+  $("#fp-text").innerHTML = n === FIELDS.length ? "<b>Tudo respondido</b>" : `<b>${n} de ${FIELDS.length}</b> respondidos`;
+  $("#fp-bar").style.width = `${n / FIELDS.length * 100}%`;
+  $$("[data-tag]").forEach(t => {
+    const k = t.dataset.tag;
+    const solOpen = k === "sol" && !draft.sol.trim();
+    t.className = "tag " + (draft.ai.has(k) ? "ai" : solOpen || !answered(k) ? "miss" : "");
+    t.textContent = draft.ai.has(k) ? "Da gravação" : solOpen ? "Fica em aberto" : !answered(k) ? "Falta" : "";
+  });
+  $$("#f-state [data-v]").forEach(b => b.setAttribute("aria-checked", String((b.dataset.v === "open") === draft.open)));
+  $$("#f-type [data-v]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.v === draft.type)));
+  $("#save").innerHTML = `<svg class="i"><use href="#i-check"/></svg>${draft.open ? "Guardar em aberto" : "Guardar resolvida"}`;
+}
+function radios(el, items, selected) {
+  el.innerHTML = items.map(([v, label]) => `<button type="button" class="chip" role="radio" data-v="${esc(v)}" aria-checked="${v === selected}">${esc(label)}</button>`).join("");
+}
+function renderMachines() {
+  const opts = [...new Set([draft.custom ? null : draft.equip, ...lastUsed(draft.sec)].filter(Boolean))].slice(0, 5);
+  radios($("#f-machines"), [...opts.map(m => [m, m]), ["__other", "Outra…"]], draft.custom ? "__other" : draft.equip);
+  $("#f-equip").hidden = !draft.custom;
+  if (!draft.custom) $("#f-equip").value = "";
+}
+function renderWhen() {
+  const days = [0, 1, 2].map(n => { const d = startOfDay(new Date()); d.setDate(d.getDate() - n); return d; });
+  const back = daysBack(draft.date);
+  const sel = back <= 2 && !draft.otherDay ? String(back) : "other";
+  radios($("#f-day"), [...days.map((d, n) => [String(n), n === 0 ? "Hoje" : n === 1 ? "Ontem" : `${WD[d.getDay()]} ${d.getDate()}`]), ["other", "Outro dia"]], sel);
+  $("#f-date").hidden = sel !== "other";
+  $("#f-date").value = `${draft.date.getFullYear()}-${pad(draft.date.getMonth() + 1)}-${pad(draft.date.getDate())}`;
+  $("#f-time").value = draft.time;
+  const full = draft.date.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+  $("#when-derived").textContent = `${full}${draft.time ? ", às " + draft.time : ""}`;
+}
+function whenDate() {
+  const d = new Date(draft.date); const [h, m] = (draft.time || "00:00").split(":"); d.setHours(+h, +m, 0, 0); return d;
+}
+function renderStop() {
+  const v = draft.stop;
+  $("#stop-val").textContent = v == null ? "—" : v === 0 ? "0 min" : fmtStop(v);
+  $("#stop-minus").disabled = !v;
+  radios($("#f-stop"), STOP_PRESETS.map(([m, l]) => [String(m), l]), v == null ? null : String(v));
+  const start = whenDate(), end = addMin(start, v || 0);
+  $("#stop-derived").textContent = v == null ? "Escolha quanto tempo a máquina esteve parada."
+    : v === 0 ? "A produção não parou."
+    : `Parada das ${hhmm(start)} às ${hhmm(end)}${daysBack(end) !== daysBack(start) ? " do dia seguinte" : ""}.`;
+}
+function renderChoices() {
+  radios($("#f-sec"), SECTIONS.map(s => [s.id, s.name]), draft.sec);
+  renderMachines(); renderWhen(); renderStop(); renderPhotos(); renderProgress();
+}
+function renderPhotos() {
+  const n = draft.photos.length;
+  $("#f-photos").innerHTML = draft.photos.map((p, i) => `<img src="${esc(p)}" alt="Fotografia ${i + 1}">`).join("");
+  $("#photo-count").textContent = n ? `${n} ${n === 1 ? "fotografia" : "fotografias"}` : "Opcional";
+}
+
+$("#f-sec").onclick = e => {
+  const c = e.target.closest("[data-v]"); if (!c || c.dataset.v === draft.sec) return;
+  draft.sec = c.dataset.v;
+  draft.equip = lastUsed(draft.sec)[0] || ""; // last machine recorded in that sector, if any
+  draft.custom = !draft.equip;
+  draft.ai.delete("sec"); draft.ai.delete("equip");
+  renderChoices();
+};
+$("#f-machines").onclick = e => {
+  const c = e.target.closest("[data-v]"); if (!c) return;
+  if (c.dataset.v === "__other") { draft.custom = true; draft.equip = ""; $("#f-equip").value = ""; }
+  else { draft.custom = false; draft.equip = c.dataset.v; }
+  renderMachines(); touch("equip");
+  if (draft.custom) $("#f-equip").focus();
+};
+$("#f-equip").oninput = e => { draft.equip = e.target.value; touch("equip"); };
+$("#f-title").oninput = e => { draft.title = e.target.value; touch("title"); };
+$("#f-avaria").oninput = e => { draft.avaria = e.target.value; $("#e-avaria").textContent = ""; touch("avaria"); };
+$("#f-sol").oninput = e => { draft.sol = e.target.value; draft.open = !draft.sol.trim(); touch("sol"); };
+$("#f-day").onclick = e => {
+  const c = e.target.closest("[data-v]"); if (!c) return;
+  draft.otherDay = c.dataset.v === "other";
+  if (!draft.otherDay) { const d = startOfDay(new Date()); d.setDate(d.getDate() - +c.dataset.v); draft.date = d; }
+  renderWhen(); renderStop(); touch("when");
+  if (draft.otherDay) $("#f-date").focus();
+};
+$("#f-date").onchange = e => { if (e.target.value) { draft.date = startOfDay(new Date(e.target.value + "T00:00")); renderWhen(); renderStop(); touch("when"); } };
+$("#f-time").oninput = e => { draft.time = e.target.value; renderWhen(); renderStop(); touch("when"); };
+const stepOf = v => v >= 60 ? 15 : 5;
+$("#stop-minus").onclick = () => { draft.stop = Math.max(0, draft.stop - stepOf(draft.stop - 1)); renderStop(); touch("stop"); };
+$("#stop-plus").onclick = () => { draft.stop = draft.stop == null ? 5 : draft.stop + stepOf(draft.stop); renderStop(); touch("stop"); };
+$("#f-stop").onclick = e => { const c = e.target.closest("[data-v]"); if (c) { draft.stop = +c.dataset.v; renderStop(); touch("stop"); } };
+$("#f-state").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { draft.open = b.dataset.v === "open"; renderProgress(); } };
+$("#f-type").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { draft.type = b.dataset.v; touch("type"); } };
+function addPhotos(input) {
+  for (const f of input.files) draft.photos.push(URL.createObjectURL(f));
+  input.value = "";
+  renderPhotos();
+}
+$("#f-cam").onchange = e => addPhotos(e.target);
+$("#f-gal").onchange = e => addPhotos(e.target);
+
+function openReview(mode, secs = 0) {
+  state.mode = mode;
+  let base, ai = [];
+  if (mode === "new") {
+    const f = DEMO_NEW.fill; const [h, m] = f.time.split(":"); const when = new Date(); when.setHours(+h, +m, 0, 0);
+    base = { ...f, when, said: DEMO_NEW.said, secs };
+    ai = FIELDS;
+  } else if (mode === "sol") {
+    base = { ...state.current, ...DEMO_SOL.fill, solSaid: DEMO_SOL.said };
+    ai = ["sol", "stop"];
+  } else if (mode === "edit" || mode === "soltyped") {
+    base = { ...state.current };
+  } else {
+    // Typed entry: the current tab or the last-used section, its last-used machine, now rounded to 5 min.
+    const sec = state.tab !== "all" ? state.tab : [...entries].sort(byNewest).find(x => x.sec)?.sec ?? SECTIONS[0].id;
+    const when = new Date(); when.setMinutes(when.getMinutes() - when.getMinutes() % 5, 0, 0);
+    const equip = lastUsed(sec)[0] || "";
+    // Type defaults to what this machine had last time.
+    const type = entries.filter(x => x.equip === equip).sort(byNewest)[0]?.type ?? null;
+    base = { sec, type, equip, title: "", avaria: "", sol: "", stop: null, open: true, when, said: "" };
+  }
+  draft = {
+    sec: base.sec, equip: base.equip, title: base.title, avaria: base.avaria, sol: base.sol,
+    stop: base.stop ?? null, open: base.open, date: startOfDay(base.when), time: hhmm(base.when),
+    type: base.type || null, photos: [...(base.photos || [])],
+    said: base.said, secs: base.secs, solSaid: base.solSaid,
+    ai: new Set(ai), custom: !base.equip, otherDay: false,
+  };
+  opened = JSON.stringify({ ...draft, ai: [] });
+  const editing = mode !== "new" && mode !== "typed";
+  // Editing leaves the entry as it was; only a new entry is thrown away.
+  $("#rv-leave").textContent = editing ? "Cancelar" : "Descartar";
+  $("#rv-close").setAttribute("aria-label", editing ? "Cancelar" : "Descartar");
+  $("#rv-delete").hidden = mode !== "edit";
+  $("#f-title").value = draft.title; $("#f-avaria").value = draft.avaria; $("#f-sol").value = draft.sol;
+  $("#e-avaria").textContent = "";
+  $("#ai-note").hidden = !ai.length;
+  $("#ai-text").textContent = mode === "sol"
+    ? `A IA juntou a solução e o tempo parado. Os outros ${FIELDS.length - 2} campos já vinham da primeira gravação.`
+    : `A IA preencheu os ${ai.length} campos a partir da gravação de ${fmtDur(secs)}. Corrija o que estiver errado.`;
+  const heard = mode === "sol" ? draft.solSaid : draft.said;
+  $("#orig").hidden = !heard; $("#orig").open = false;
+  $("#orig-text").textContent = heard ? `“${heard}”` : "";
+  $("#orig .dur").textContent = fmtDur((mode === "sol" ? secs : draft.secs) || 0);
+  $("#review-title").textContent = { edit: "Editar ocorrência", sol: "Rever a solução", soltyped: "Escrever a solução", typed: "Nova ocorrência" }[mode] || "Rever e guardar";
+  renderChoices();
+  show("review", { push: false });
+  $("#form").scrollTop = 0;
+  if (mode === "typed") $("#f-avaria").focus();
+  if (mode === "soltyped") $("#f-sol").focus();
+}
+
+$("#save").onclick = () => {
+  if (!draft.avaria.trim()) { $("#e-avaria").textContent = "Escreva a avaria antes de guardar."; $("#f-avaria").focus(); return; }
+  const data = {
+    sec: draft.sec, equip: draft.equip.trim() || "Sem máquina indicada", title: draft.title.trim(),
+    avaria: draft.avaria.trim(), sol: draft.sol.trim(), stop: draft.stop, when: whenDate(), open: draft.open,
+    type: draft.type, photos: draft.photos, synced: state.online,
+  };
+  if (state.mode === "new" || state.mode === "typed") {
+    const e = { ...data, id: ++seq, by: "Paulo", edits: [], said: draft.said || "", secs: draft.secs || 0, solvedAt: data.open ? null : new Date() };
+    entries.push(e); state.flash = e.id; state.tab = "all";
+    state.filter = "all"; $$("[data-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === "all")));
+    resetTo("list-screen"); snack(`Guardada em ${secName(e.sec)}. ${e.open ? "Fica em aberto." : "Resolvida."}`);
+  } else {
+    if (!data.open && state.current.open) state.current.solvedAt = new Date();
+    if (data.open) state.current.solvedAt = null;
+    if (state.mode === "edit") {
+      // Everyone can edit, so each change is kept with its author.
+      const LABELS = { sec: "Sector", equip: "Máquina", type: "Tipo", title: "Evento", avaria: "Avaria", sol: "Solução", stop: "Tempo parado", open: "Estado" };
+      const changed = Object.keys(LABELS).filter(k => String(data[k] ?? "") !== String(state.current[k] ?? "")).map(k => LABELS[k]);
+      if (data.photos.length !== state.current.photos.length) changed.push("Fotografias");
+      if (+data.when !== +state.current.when) changed.push("Quando");
+      if (changed.length) state.current.edits.push({ who: "Paulo", at: new Date(), what: changed });
+    }
+    Object.assign(state.current, data);
+    state.current.review = false;
+    if (state.mode === "sol") state.current.solSaid = draft.solSaid;
+    resetTo("detail"); snack(state.mode.startsWith("sol") ? (state.current.open ? "Guardada. Continua em aberto." : "Solução registada. Ocorrência resolvida.") : "Alterações guardadas.");
+  }
+};
+$("#edit-btn").onclick = () => { stack.push("review"); history.pushState({ d: stack.length }, ""); openReview("edit"); };
+$("#rv-fix").onclick = () => $("#edit-btn").click();
+$("#rv-ok").onclick = () => { state.current.review = false; renderDetail(); renderSync(); snack("Confirmada."); };
+
+/* ---------- Leaving, deleting ---------- */
+let opened = "";
+function leaveReview() {
+  const changed = state.mode === "new" || JSON.stringify({ ...draft, ai: [] }) !== opened;
+  const editing = state.mode !== "new" && state.mode !== "typed";
+  if (changed && !confirm(editing ? "Descartar as alterações?\nO que escreveu perde-se." : "Descartar esta ocorrência?\nO que escreveu perde-se.")) return;
+  goBack();
+}
+$("#rv-close").onclick = leaveReview;
+$("#rv-leave").onclick = leaveReview;
+function deleteCurrent() {
+  if (!confirm("Apagar esta ocorrência?\nDeixa de aparecer em todos os telemóveis.")) return;
+  const e = state.current, at = entries.indexOf(e);
+  entries.splice(at, 1);
+  resetTo("list-screen");
+  snack("Ocorrência apagada.", { label: "Desfazer", run: () => { entries.splice(at, 0, e); renderList(); snack("Ocorrência recuperada."); } });
+}
+$("#del-btn").onclick = deleteCurrent;
+$("#rv-delete").onclick = deleteCurrent;
+$("#news-close").onclick = () => { $("#news").hidden = true; };
+// The app writes the same table (semicolons, BOM) so Excel in Portuguese opens it in columns.
+$("#export-btn").onclick = () => {
+  closeMenu();
+  const cell = v => /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  const rows = [["Data", "Hora", "Sector", "Máquina", "Tipo", "Evento", "Avaria", "Solução", "Estado", "Tempo parado (min)", "Registado por"]]
+    .concat([...entries].sort(byNewest).map(e => [e.when.toLocaleDateString("pt-PT"), hhmm(e.when), secName(e.sec), e.equip, TYPES[e.type] || "",
+      e.title || "", e.avaria, e.sol || "", e.open ? "Em aberto" : "Resolvida", e.stop == null ? "" : String(e.stop), e.by]));
+  const csv = "\uFEFF" + rows.map(r => r.map(cell).join(";")).join("\r\n") + "\r\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "ocorrencias.csv"; a.click();
+  snack("Tabela exportada. No telemóvel abre a partilha: WhatsApp, email…");
+};
+function timeline(e) {
+  const ev = [{ at: e.when, cls: "wait", txt: `Avaria: ${esc(e.title || e.equip)} (${esc(e.by)})` }];
+  if (e.stop) ev.push({ at: addMin(e.when, e.stop), txt: `Máquina a trabalhar de novo, ${fmtStop(e.stop)} depois` });
+  if (!e.open && e.solvedAt) ev.push({ at: e.solvedAt, cls: "ok", txt: "Solução registada" });
+  for (const x of e.edits) ev.push({ at: x.at, cls: "edit", txt: `${esc(x.who)} editou: ${x.what.join(", ")}` });
+  ev.sort((a, b) => a.at - b.at);
+  const rows = ev.map(x => `<li${x.cls ? ` class="${x.cls}"` : ""}><time>${stamp(x.at)}</time>${x.txt}</li>`);
+  if (e.open) rows.push(`<li class="wait"><time>Agora</time>Em aberto ${fmtAgo(e.when)}</li>`);
+  return rows.join("");
+}
+
+/* ---------- Offline and sync (simulated) ---------- */
+function renderSync() {
+  const n = entries.filter(e => !e.synced).length;
+  const b = $("#sync");
+  b.className = "sync" + (state.online ? "" : " off");
+  // Online needs no words (the icon carries it); offline names what waits to be sent.
+  const label = state.syncing ? "A sincronizar…" : state.online ? "" : `Sem rede${n ? " · " + n : ""}`;
+  b.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${state.online ? "cloud" : "cloud-off"}"/></svg>${label}`;
+  b.title = state.syncing ? label : state.online ? "Sincronizado. Toque para simular sem rede." : `Sem rede, ${n} por enviar. Toque para simular a rede a voltar.`;
+  b.setAttribute("aria-label", b.title);
+}
+function setOnline(on) {
+  state.online = on;
+  if (!on) { renderSync(); snack("Simulação: sem rede. O que gravar fica no telemóvel."); return; }
+  state.syncing = true; renderSync();
+  setTimeout(() => {
+    let filled = 0;
+    for (const e of entries) {
+      if (e.queued) {
+        Object.assign(e, DEMO_NEW.fill, { queued: false, review: true, said: DEMO_NEW.said, solvedAt: new Date() });
+        filled++;
+      }
+      if (e.solQueued) {
+        Object.assign(e, DEMO_SOL.fill, { solQueued: false, review: true, solSaid: DEMO_SOL.said, solvedAt: new Date() });
+        filled++;
+      }
+      e.synced = true;
+    }
+    state.syncing = false;
+    if (!$("#list-screen").hidden) renderList(); else renderSync();
+    if (!$("#detail").hidden) renderDetail();
+    snack(filled ? `Sincronizado. A IA preencheu ${filled} ${filled === 1 ? "gravação" : "gravações"}: reveja.` : "Sincronizado. Tudo enviado.");
+  }, 1500);
+}
+$("#sync").onclick = () => { if (!state.syncing) setOnline(!state.online); };
+
+/* ---------- Detail ---------- */
+function renderDetail() {
+  const e = state.current; if (!e) return;
+  const date = e.when.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+  const stopTxt = e.stop == null ? "Não indicado" : e.stop === 0 ? "Não parou" : `${fmtStop(e.stop)}, das ${hhmm(e.when)} às ${hhmm(addMin(e.when, e.stop))}`;
+  $("#detail-body").innerHTML = `
+    ${statusChip(e)}
+    <h3 class="d-title">${esc(e.title || e.equip)}</h3>
+    <dl class="d-meta">
+      <dt>Sector</dt><dd>${secName(e.sec)}</dd>
+      <dt>Máquina</dt><dd>${esc(e.equip)}</dd>
+      <dt>Tipo</dt><dd>${TYPES[e.type] || "Não indicado"}</dd>
+      <dt>Quando</dt><dd>${date}, ${hhmm(e.when)} (${fmtAgo(e.when)})</dd>
+      <dt>Parado</dt><dd>${stopTxt}</dd>
+      <dt>Registado por</dt><dd>${esc(e.by)}${e.edits.length ? `, editado por ${[...new Set(e.edits.map(x => x.who))].join(", ")}` : ""}</dd>
+    </dl>
+    <div class="d-block"><h3>Avaria</h3><p>${esc(e.avaria)}</p></div>
+    <div class="d-block"><h3>Solução</h3>${e.sol ? `<p>${esc(e.sol)}</p>` : e.solQueued ? `<p class="none">Solução gravada no telemóvel. A IA escreve-a quando houver rede.</p>` : `<p class="none">Ainda sem solução. Grave-a quando resolver.</p>`}</div>
+    ${e.photos.length ? `<div class="d-block"><h3>Imagens de suporte · ${e.photos.length}</h3><div class="photos">${e.photos.map((p, i) => `<img src="${esc(p)}" alt="Fotografia ${i + 1} da avaria">`).join("")}</div></div>` : ""}
+    <div class="d-block"><h3>Cronologia</h3><ol class="timeline">${timeline(e)}</ol></div>
+    ${e.said ? `<details class="orig"><summary>Ouvir e ler ${e.solSaid ? "as 2 gravações" : "a gravação original"}</summary>
+      <div class="player"><button type="button" class="icon-btn play" aria-label="Ouvir"><svg><use href="#i-play"/></svg></button><span class="track"><b></b></span><small class="dur">${fmtDur(e.secs || 0)}</small></div>
+      <p>“${esc(e.said)}”</p>${e.solSaid ? `<p>“${esc(e.solSaid)}”</p>` : ""}</details>` : ""}`;
+  $("#review-bar").hidden = !e.review;
+  $("#detail-bar").hidden = !e.open || e.review || e.solQueued;
+}
+
+/* Fake audio playback */
+document.addEventListener("click", e => {
+  const p = e.target.closest(".play"); if (!p) return;
+  const bar = p.parentElement.querySelector(".track b");
+  bar.style.transition = "none"; bar.style.width = "0";
+  requestAnimationFrame(() => { bar.style.transition = "width 4s linear"; bar.style.width = "100%"; });
+  snack("No app final ouve aqui a gravação.");
+});
+
+history.replaceState({ d: 1 }, "");
+renderList();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Breakdown Log keeps a record of every breakdown and every fix, by sector and machine, on your phone.
+
+• One tab per sector: production, packaging, warehouse, or your own.
+• Each entry has the machine, the type of fault, what happened, the fix, photos, when it happened and how long work stopped.
+• Open breakdowns stay at the top until someone writes the fix.
+• Each month folds into one line with a report: downtime by sector and the machines that broke more than once.
+• A machine's history: every breakdown of one machine in one tap.
+• Export to a spreadsheet that opens in Excel, with or without photos.
+• Start from a template (factory, building, vehicle fleet or restaurant), then rename, add or remove sectors and fault types.
+
+Voice, on the phone
+On phones with 6 GB of memory or more, describe the breakdown out loud. Your words become text and the form fills itself, all on the phone and without a network. You check and correct before saving. Voice needs a one-time 3.3 GB download over Wi-Fi.
+
+Private by design
+No account, no ads, no tracking. Everything stays on your phone. Save a backup file to Google Drive or a computer whenever you like, and restore it on a new phone.
+
+In English and Portuguese.

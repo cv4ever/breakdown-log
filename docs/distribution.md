@@ -7,7 +7,7 @@ under GPL-3.0-or-later since 2026-11-27. It ships through three channels.
 |---|---|---|
 | Google Play | Google (Play App Signing) | Closed test ([play-listing.md](play-listing.md)) |
 | GitHub Releases | Carlos's upload key | From 1.0.0 |
-| F-Droid | F-Droid's key (built from source) | Merge request drafted below |
+| F-Droid | F-Droid's key (built from source) | [fdroiddata!59408](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59408), opened 2026-11-27 from `cv4ever/fdroiddata` (category Note, commit pinned, ivy repo removed in prebuild; the recipe below is the draft) |
 
 Play and the others use different signatures, so a phone cannot update a
 Play install with a GitHub or F-Droid APK, or the reverse.
